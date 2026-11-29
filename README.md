@@ -3,6 +3,21 @@
 MVP for ingesting Bitcoin price candles, extracting trend features, and predicting whether the next move is more likely to go up, down, or sideways.
 
 ## Stack
+### Live dashboard
+The main page shows public Coinbase BTC-USD trades; Outlook is not connected to a model yet.
+Research remains accessible at /research.html but is not in the main navigation.
+Run the UI alone with: python -m http.server 8899 --bind 127.0.0.1 --directory dashboard
+
+### Candle explorer
+Open `/candles.html` from the dashboard's Candles link. Candle interval
+(1m/5m/15m) and view span (1h/4h/24h) are independent; the count is the actual
+number received. The page reads public Coinbase REST data directly, not the
+forecast database. It is a market viewer, not model evidence. Closed candles
+are eligible after a five-second delay; the visible page checks every 30 seconds
+for a new closed bucket. Large windows paginate sequentially, and missing candles
+are shown as gaps. Many candles can be viewed by scrolling horizontally.
+Changing these controls does not change any model or forecast horizon.
+
 - FastAPI + SQLAlchemy
 - Collector modes for synthetic candles or real BTC-USD market candles
 - Trend engine based on moving averages, momentum, volatility, and volume confirmation

@@ -1,0 +1,558 @@
+:root {
+     --bg: #081018;
+     --panel: #0d1721;
+     --line: #24313b;
+      --text: #edf2f6;
+      --muted: #8e9faa;
+      --amber: #ffbd69;
+      --green: #55d6a0;
+      --red: #fb7f84;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 2% 0, #33302155, transparent 42%),
+    radial-gradient(ellipse at 100% 50%, #14334944, transparent 55%),
+    var(--bg); color: var(--text); font-family: 'Space Grotesk', 'Segoe UI', sans-serif; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button {
+    font: inherit;
+    cursor: pointer;
+}
+button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 5px;
+}
+button[hidden] {
+    display: none;
+}
+.wrap {
+    max-width: 1480px;
+    margin: auto;
+    padding: 0 44px;
+}
+.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 31px 0;
+    border-bottom: 1px solid var(--line);
+}
+.brand {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1.4px;
+}
+.brand span {
+    font-weight: 400;
+}
+.brand .brand-dot {
+    color: var(--amber);
+    font-weight: 700;
+}
+nav {
+    display: flex;
+    gap: 35px;
+    color: var(--muted);
+    font-size: 14px;
+}
+.nav-active {
+    color: var(--text);
+}
+nav a:hover {
+    color: var(--amber);
+}
+.market-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 37px 0 27px;
+    gap: 15px;
+}
+.eyebrow, .small-label {
+    font: 11px 'IBM Plex Mono', Consolas, monospace;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+.eyebrow {
+    margin: 0 0 12px;
+}
+h1 {
+    margin: 0;
+    font-size: 31px;
+    letter-spacing: -1px;
+    font-weight: 600;
+}
+h1 span {
+    font-size: 13px;
+    letter-spacing: .5px;
+    color: var(--muted);
+    font-weight: 400;
+    margin-left: 13px;
+}
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--amber);
+    font-size: 13px;
+}
+.status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.status[data-state='live'] {
+    color: var(--green);
+}
+.status[data-state='offline'], .status[data-state='stale'] {
+    color: var(--red);
+}
+#retry, #reload-chart {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 20px; align-items: stretch;
+}.panel {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(140deg, #101c27, var(--panel));
+    overflow: hidden; }
+.market-panel {
+    padding: 30px 30px 0; }.quote-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+.label {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+
+.price {
+  font: 500 clamp(34px, 4.2vw, 64px) "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: -3px;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.currency {
+  color: var(--muted);
+  font: 12px "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+.change-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12px;
+  margin: 13px 0 0;
+  color: var(--muted);
+}
+
+.change-line strong {
+  font: 14px Consolas, monospace;
+}
+
+.positive {
+  color: var(--green);
+}
+
+.negative {
+  color: var(--red);
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #c4d0d8;
+  padding-top: 4px;
+}
+
+.source-mark {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: #fff;
+  background: #2358cf;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.source small {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+  font-size: 10px;
+}
+
+.chart-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 38px;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ranges {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: #09121b;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.ranges button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 13px;
+  border-radius: 5px;
+  font: 11px Consolas, monospace;
+}
+
+.ranges button[aria-pressed="true"] {
+  color: var(--amber);
+  background: #ffbd6917;
+}
+
+.chart-wrap {
+  position: relative;
+  margin-top: 14px;
+  min-height: 280px;
+}
+
+#chart {
+  display: block;
+  width: 100%;
+  height: 330px;
+  overflow: visible;
+}
+
+.chart-message {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0 14px;
+}
+
+.chart-message:empty {
+  display: none;
+}
+
+.chart-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 35px;
+  color: var(--muted);
+  font-size: 10px;
+  flex-wrap: wrap;
+}
+
+.market-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding: 22px 0;
+}
+
+.market-stats div + div {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.market-stats span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+
+.market-stats strong {
+  font: 14px Consolas, monospace;
+}
+
+.forecast {
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.forecast-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 9px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 7px;
+}
+
+.forecast-empty {
+  margin: auto 0;
+  padding: 48px 0;
+}
+
+.forecast-symbol {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 54px;
+  margin-bottom: 27px;
+}
+
+.forecast-symbol span {
+  height: 18px;
+  width: 5px;
+  background: #405365;
+  border-radius: 2px;
+}
+
+.forecast-symbol span:nth-child(2) {
+  height: 30px;
+}
+
+.forecast-symbol span:nth-child(3) {
+  height: 46px;
+  background: var(--amber);
+}
+
+.forecast-symbol span:nth-child(4) {
+  height: 35px;
+}
+
+.forecast-symbol span:nth-child(5) {
+  height: 24px;
+}
+
+.forecast h3 {
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 15px;
+}
+
+.forecast p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.forecast-note {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.forecast-note p {
+  margin-top: 12px;
+  color: #c9d3db;
+}
+
+.research-link {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--amber);
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 22px 0 30px;
+}
+
+.separator {
+  padding: 0 8px;
+  color: #465463;
+}
+
+@media (max-width: 1150px) {
+  .wrap {
+    padding: 0 24px;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .quote-row {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .source {
+    padding: 0;
+  }
+
+  .chart-toolbar {
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 800px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-row {
+    flex-direction: row;
+  }
+
+  .forecast-empty {
+    padding: 28px 0;
+  }
+
+  .forecast-symbol {
+    display: none;
+  }
+
+  .forecast-note {
+    display: none;
+  }
+
+  .forecast h3 {
+    font-size: 20px;
+  }
+
+  .research-link {
+    margin-top: 0;
+  }
+
+  .price {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    padding: 0 16px;
+  }
+
+  .masthead {
+    padding: 23px 0;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  nav {
+    gap: 16px;
+    font-size: 12px;
+  }
+
+  .market-heading {
+    padding: 26px 0 22px;
+  }
+
+  h1 {
+    font-size: 27px;
+  }
+
+  h1 span {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 11px;
+  }
+
+  .market-panel {
+    padding: 22px 18px 0;
+  }
+
+  .quote-row {
+    flex-direction: column;
+  }
+
+  .price {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+
+  .source-mark {
+    width: 20px;
+    height: 20px;
+  }
+
+  .source small {
+    display: inline;
+    margin-left: 8px;
+  }
+
+  #chart {
+    height: 260px;
+  }
+
+  .chart-wrap {
+    min-height: 260px;
+  }
+
+  .market-stats strong {
+    font-size: 12px;
+  }
+
+  .market-stats div + div {
+    padding-left: 12px;
+  }
+
+  .connection {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .status {
+    font-size: 11px;
+  }
+}

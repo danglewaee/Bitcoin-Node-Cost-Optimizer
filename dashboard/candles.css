@@ -1,0 +1,24 @@
+.candle-panel { padding: 24px; }
+.candle-source, .candle-explanation, .candle-footer { color: var(--muted); font-size: 12px; }
+.candle-controls { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 18px; }
+.candle-controls label { display: grid; gap: 8px; color: var(--muted); font-size: 12px; }
+.candle-controls select, .candle-controls button { background: #101c27; border: 1px solid var(--line); color: var(--text); border-radius: 6px; padding: 9px 14px; font: inherit; }
+.candle-controls select:focus-visible { outline: 2px solid var(--amber); }
+#count { color: var(--amber); font: 14px Consolas, monospace; padding-bottom: 10px; }
+#refresh { margin-left: auto; }
+#candle-status { min-height: 18px; margin: 18px 0 6px; color: var(--muted); font-size: 12px; }
+#candle-status[data-error="true"] { color: var(--red); }
+.candle-scroll { overflow-x: auto; }
+.candle-hit { fill: transparent; cursor: pointer; }
+.candle-item[aria-pressed="true"] .candle-hit { fill: #ffbd6919; stroke: var(--amber); stroke-width: 1; }
+.candle-item:focus-visible .candle-hit { stroke: var(--amber); stroke-width: 2; }
+.candle-details[hidden] { display: none; }
+.candle-details { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: #0b151e; }
+.detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
+#close-details { background: transparent; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); padding: 5px 9px; }
+.candle-details dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; margin: 16px 0 0; }
+.candle-details dt { font-size: 11px; color: var(--muted); }
+.candle-details dd { margin: 7px 0 0; font: 14px Consolas, monospace; }
+#candles-chart { display: block; font-family: Consolas, monospace; }
+.candle-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 15px; }
+@media(max-width:600px) { .candle-panel { padding: 16px; }.candle-controls { gap: 12px; }#count { order: 3; width: 100%; }.candle-source { font-size: 10px; } }

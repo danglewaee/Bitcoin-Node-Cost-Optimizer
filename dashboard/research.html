@@ -1,0 +1,2925 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitcoin Trend</title>
+    <style>
+      :root {
+        --bg-a: #061018;
+        --bg-b: #0f1c2d;
+        --card: rgba(8, 15, 27, 0.78);
+        --card-strong: rgba(12, 21, 38, 0.92);
+        --line: rgba(255, 255, 255, 0.08);
+        --line-soft: rgba(255, 255, 255, 0.05);
+        --text: #f2f6ff;
+        --muted: #95a7c7;
+        --accent: #ffb54d;
+        --green: #43d487;
+        --red: #ff6b6b;
+        --blue: #67baff;
+        --shadow: 0 22px 48px rgba(0, 0, 0, 0.24);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "Space Grotesk", "Segoe UI", sans-serif;
+        background:
+          radial-gradient(860px 460px at 8% 0%, rgba(255, 181, 77, 0.16), transparent 60%),
+          radial-gradient(860px 540px at 100% 0%, rgba(103, 186, 255, 0.12), transparent 60%),
+          linear-gradient(145deg, var(--bg-a), var(--bg-b));
+      }
+      .wrap {
+        width: min(1160px, 94vw);
+        margin: 28px auto 40px;
+      }
+      .hero,
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        box-shadow: var(--shadow);
+      }
+      .hero {
+        padding: 20px;
+      }
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: flex-start;
+      }
+      .hero-intro {
+        display: grid;
+        gap: 10px;
+      }
+      .brand {
+        margin: 0 0 10px;
+        font-size: clamp(2.8rem, 7vw, 5.6rem);
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+      }
+      .headline {
+        margin: 0;
+        font-size: clamp(1.9rem, 4.6vw, 3.8rem);
+        line-height: 0.98;
+      }
+      .price-strip {
+        display: flex;
+        gap: 18px;
+        align-items: flex-end;
+        flex-wrap: wrap;
+      }
+      .price-strip-label {
+        margin-bottom: 8px;
+        color: var(--muted);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 12px rgba(67, 212, 135, 0.8);
+      }
+      .hero-bottom {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.9fr);
+        gap: 16px;
+      }
+      .price-block {
+        padding: 18px;
+        border-radius: 20px;
+        border: 1px solid var(--line-soft);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.015));
+      }
+      .price-value {
+        margin-top: 8px;
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        font-weight: 700;
+      }
+      .price-meta,
+      .hero-meta {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+      .hero-decision {
+        margin-top: 18px;
+        display: grid;
+        gap: 8px;
+      }
+      .hero-action {
+        font-size: clamp(1.4rem, 3vw, 2.2rem);
+        line-height: 1;
+        font-weight: 700;
+      }
+      .change-row {
+        margin-top: 16px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 0.88rem;
+      }
+      .toolbar {
+        padding: 18px;
+        border-radius: 20px;
+        border: 1px solid var(--line-soft);
+        background: var(--card-strong);
+      }
+      .toolbar-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1.4fr 0.8fr 0.8fr;
+        gap: 10px;
+      }
+      .toolbar-label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .input,
+      .button {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 14px;
+        font: inherit;
+      }
+      .input {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.035);
+        color: var(--text);
+      }
+      .toolbar-actions {
+        margin-top: 12px;
+        display: flex;
+        gap: 10px;
+      }
+      .toolbar-subrow {
+        margin-top: 14px;
+        display: grid;
+        gap: 8px;
+      }
+      .mode-picker {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .mode-button {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+      .mode-button.active {
+        border-color: rgba(255, 181, 77, 0.4);
+        background: linear-gradient(145deg, rgba(255, 181, 77, 0.16), rgba(255, 255, 255, 0.04));
+      }
+      .mode-copy {
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.5;
+      }
+      .button {
+        border: 0;
+        cursor: pointer;
+        color: #111;
+        font-weight: 700;
+        background: linear-gradient(120deg, #ffd07d, #ffb54d);
+      }
+      .button.secondary {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+      }
+      .view-shell {
+        margin-top: 16px;
+        display: grid;
+        gap: 16px;
+      }
+      .onboarding {
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .onboarding-copy {
+        display: grid;
+        gap: 6px;
+      }
+      .onboarding-title {
+        font-size: 0.86rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+      .onboarding-body {
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .onboarding-body strong {
+        color: var(--accent);
+      }
+      .state-banner {
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        display: grid;
+        gap: 6px;
+      }
+      .state-banner.hidden {
+        display: none;
+      }
+      .state-banner.warn {
+        border-color: rgba(255, 181, 77, 0.28);
+        background: rgba(255, 181, 77, 0.08);
+      }
+      .state-banner.error {
+        border-color: rgba(255, 107, 107, 0.32);
+        background: rgba(255, 107, 107, 0.08);
+      }
+      .state-banner-title {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        color: var(--muted);
+      }
+      .state-banner-body {
+        line-height: 1.5;
+      }
+      .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .glossary-item {
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.025);
+        display: grid;
+        gap: 6px;
+      }
+      .glossary-term {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--muted);
+      }
+      .glossary-copy {
+        line-height: 1.5;
+        color: var(--text);
+      }
+      .compare-selects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .compare-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .compare-card {
+        padding: 14px;
+        border-radius: 18px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.025);
+        display: grid;
+        gap: 10px;
+      }
+      .compare-card.active {
+        border-color: rgba(255, 181, 77, 0.32);
+        background: rgba(255, 181, 77, 0.08);
+      }
+      .compare-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .compare-title {
+        font-weight: 700;
+      }
+      .compare-meta {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .compare-rows {
+        display: grid;
+        gap: 8px;
+      }
+      .compare-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.9rem;
+      }
+      .compare-row span:first-child {
+        color: var(--muted);
+      }
+      .watch-card {
+        padding: 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 181, 77, 0.24);
+        background: rgba(255, 181, 77, 0.08);
+        display: grid;
+        gap: 10px;
+      }
+      .watch-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .watch-title {
+        font-weight: 700;
+      }
+      .watch-meta {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .view-switcher {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .view-toggle {
+        width: 100%;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 120ms ease, transform 120ms ease, background 120ms ease;
+      }
+      .view-toggle:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 181, 77, 0.3);
+      }
+      .view-toggle.active {
+        border-color: rgba(255, 181, 77, 0.42);
+        background: linear-gradient(145deg, rgba(255, 181, 77, 0.12), rgba(255, 255, 255, 0.03));
+      }
+      .view-kicker {
+        display: block;
+        color: var(--muted);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+      .view-title {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.12rem;
+        font-weight: 700;
+      }
+      .view-hint {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .view-empty {
+        padding: 22px;
+      }
+      .view-empty h2 {
+        margin: 0;
+        font-size: 1.06rem;
+      }
+      .view-empty p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .view-panel {
+        display: none;
+      }
+      .view-panel.active {
+        display: block;
+      }
+      .card {
+        padding: 18px;
+      }
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.04rem;
+      }
+      .card-note {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+      .badge {
+        padding: 8px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .chart {
+        width: 100%;
+        height: 360px;
+        margin-top: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .chart-meta {
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .forecast-main {
+        display: grid;
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .forecast-direction {
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--line-soft);
+      }
+      .forecast-direction .label {
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .forecast-direction .value {
+        margin-top: 8px;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        font-weight: 700;
+      }
+      .prob {
+        display: grid;
+        gap: 10px;
+      }
+      .prob-item {
+        display: grid;
+        gap: 7px;
+      }
+      .prob-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 0.88rem;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+      }
+      .bar-up > span { background: linear-gradient(90deg, #43d487, #8af5b4); }
+      .bar-down > span { background: linear-gradient(90deg, #ff7b7b, #ffb0b0); }
+      .confidence {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .mini {
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .mini .label {
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .mini .value {
+        margin-top: 8px;
+        font-size: 1.06rem;
+        font-weight: 700;
+      }
+      .callout {
+        grid-column: 1 / -1;
+      }
+      .callout .value {
+        font-size: 0.94rem;
+        line-height: 1.6;
+        font-weight: 500;
+      }
+      .trade-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .trade-plan {
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.03);
+        display: grid;
+        gap: 8px;
+      }
+      .trade-plan .label {
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .trade-plan .value {
+        font-size: 1.04rem;
+        font-weight: 700;
+      }
+      .trade-plan .copy {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .card-actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-end;
+      }
+      .mini-button {
+        padding: 8px 10px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      .mini-button:hover {
+        border-color: rgba(255, 181, 77, 0.3);
+      }
+      .inline-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+      .toggle-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toggle-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+      .factors {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .history {
+        display: grid;
+        gap: 10px;
+      }
+      .audit-panel {
+        margin-top: 16px;
+        border: 1px solid var(--line-soft);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.02);
+        overflow: hidden;
+      }
+      .audit-toggle {
+        list-style: none;
+        cursor: pointer;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .audit-toggle::-webkit-details-marker {
+        display: none;
+      }
+      .audit-copy {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .audit-body {
+        padding: 0 16px 16px;
+        display: grid;
+        gap: 10px;
+      }
+      .read-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .read-card {
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.03);
+        display: grid;
+        gap: 6px;
+      }
+      .read-card .eyebrow {
+        color: var(--muted);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .read-card .title {
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+      .read-card .meta {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .performance-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .split-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .split-box {
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.03);
+        display: grid;
+        gap: 8px;
+      }
+      .split-box .label {
+        color: var(--muted);
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .split-list {
+        display: grid;
+        gap: 8px;
+      }
+      .split-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 0.84rem;
+      }
+      .history-row {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--line-soft);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .history-status {
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .history-status.right {
+        color: var(--green);
+        border-color: rgba(67, 212, 135, 0.35);
+      }
+      .history-status.wrong {
+        color: var(--red);
+        border-color: rgba(255, 107, 107, 0.35);
+      }
+      .history-status.flat {
+        color: var(--accent);
+        border-color: rgba(255, 181, 77, 0.35);
+      }
+      .history-status.pending {
+        color: var(--muted);
+      }
+      .history-main {
+        display: grid;
+        gap: 4px;
+      }
+      .history-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+      .history-copy {
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+      .history-meta {
+        color: var(--muted);
+        font-size: 0.78rem;
+        text-align: right;
+      }
+      .backtest-grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .stats {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .stat {
+        padding: 13px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .stat .label {
+        color: var(--muted);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .stat .value {
+        margin-top: 8px;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+      .up { color: var(--green); }
+      .down { color: var(--red); }
+      .flat { color: var(--accent); }
+      @media (max-width: 1040px) {
+        .hero-bottom,
+        .view-switcher {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .backtest-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 720px) {
+        .toolbar-grid,
+        .confidence,
+        .read-grid,
+        .performance-grid,
+        .split-grid,
+        .glossary-grid,
+        .compare-grid,
+        .compare-selects,
+        .trade-grid,
+        .backtest-grid,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .hero-top,
+        .chart-meta,
+        .onboarding {
+          display: grid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-top">
+          <div class="hero-intro">
+            <h1 class="brand">Bitcoin Trend</h1>
+            <div class="price-strip">
+              <div>
+                <div class="price-strip-label">Latest close</div>
+                <div class="headline" id="latestPrice">-</div>
+              </div>
+            </div>
+          </div>
+          <div class="status" id="status"><span class="dot"></span>Connecting...</div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="price-block">
+            <div class="change-row">
+              <div class="chip"><strong id="recentChange">-</strong></div>
+              <div class="chip"><strong id="trendDirection">-</strong></div>
+              <div class="chip"><strong id="trendStrength">-</strong></div>
+            </div>
+            <div class="hero-decision">
+              <div class="price-strip-label">What now</div>
+              <div class="hero-action" id="heroAction">Waiting for a live read.</div>
+              <div class="price-meta" id="heroActionCopy">The action card will summarize the best next step once the latest read is ready.</div>
+              <div class="hero-meta" id="heroTrust">Trust read is loading.</div>
+              <div class="hero-meta" id="heroWatch">Waiting for the next level to watch.</div>
+            </div>
+            <div class="price-meta" id="trendNarrative">Waiting for trend summary.</div>
+            <div class="hero-meta" id="latestSource">No source data yet.</div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-grid">
+              <div>
+                <label class="toolbar-label" for="apiKeyInput">Read API key</label>
+                <input id="apiKeyInput" class="input" type="password" placeholder="dev-read-key" />
+              </div>
+              <div>
+                <label class="toolbar-label" for="sourceInput">Data source</label>
+                <input id="sourceInput" class="input" type="text" placeholder="coinbase-exchange:BTC-USD" />
+              </div>
+              <div>
+                <label class="toolbar-label" for="lookback">Lookback</label>
+                <input id="lookback" class="input" type="number" min="12" max="500" value="48" />
+              </div>
+              <div>
+                <label class="toolbar-label" for="horizon">Horizon</label>
+                <input id="horizon" class="input" type="number" min="1" max="72" value="6" />
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="button" onclick="runForecast()">Run Forecast</button>
+              <button class="button secondary" onclick="saveApiKey()">Save Key</button>
+            </div>
+            <div class="toolbar-subrow">
+              <div>
+                <label class="toolbar-label">User mode</label>
+                <div class="mode-picker" id="userModePicker">
+                  <button class="mode-button" type="button" data-mode="conservative">Conservative</button>
+                  <button class="mode-button" type="button" data-mode="balanced">Balanced</button>
+                  <button class="mode-button" type="button" data-mode="aggressive">Aggressive</button>
+                </div>
+              </div>
+              <div class="mode-copy" id="userModeCopy">Balanced mode keeps the default read and trust framing.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-shell">
+        <div class="onboarding" id="onboardingBanner">
+          <div class="onboarding-copy">
+            <div class="onboarding-title">Quick read</div>
+            <div class="onboarding-body">
+              Use <strong>What To Do Now</strong> for the live action read, then check <strong>Can I Trust This?</strong> before taking risk.
+              This page helps with short-term BTC direction. It does not predict an exact BTC price target or place trades for you.
+            </div>
+          </div>
+          <button class="mini-button" type="button" onclick="dismissOnboarding()">Got it</button>
+        </div>
+        <div class="state-banner hidden" id="systemBanner">
+          <div class="state-banner-title" id="systemBannerTitle">Live feed issue</div>
+          <div class="state-banner-body" id="systemBannerBody">Bitcoin Trend cannot reach the live feed right now.</div>
+        </div>
+        <details class="audit-panel">
+          <summary class="audit-toggle">
+            <div>
+              <div class="label">Soft glossary</div>
+              <div class="audit-copy">Only the four terms people usually trip over on first read.</div>
+            </div>
+            <div class="badge">Optional</div>
+          </summary>
+          <div class="audit-body">
+            <div class="glossary-grid">
+              <div class="glossary-item">
+                <div class="glossary-term">Setup quality</div>
+                <div class="glossary-copy">How clean the price structure looks right now. `A` is cleaner and easier to act on than `C`.</div>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Risk level</div>
+                <div class="glossary-copy">How easily this read can fail from here. High risk means price can break the idea faster or less cleanly.</div>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Edge</div>
+                <div class="glossary-copy">How much recent walk-forward reads have been helping or hurting on average. Positive edge means the system has been adding value lately.</div>
+              </div>
+              <div class="glossary-item">
+                <div class="glossary-term">Trust</div>
+                <div class="glossary-copy">Whether recent evidence says the current read is worth leaning on yet. Low trust means wait, size down, or ask for more history.</div>
+              </div>
+            </div>
+          </div>
+        </details>
+        <div class="view-switcher">
+          <button class="view-toggle" id="showTrendBtn" data-view="trend" type="button">
+            <span class="view-kicker">Why</span>
+            <span class="view-title">Why This Read</span>
+            <span class="view-hint">See what the market is doing and where the key levels sit.</span>
+          </button>
+          <button class="view-toggle" id="showForecastBtn" data-view="forecast" type="button">
+            <span class="view-kicker">Now</span>
+            <span class="view-title">What To Do Now</span>
+            <span class="view-hint">See the next step, the plan, and the current bias first.</span>
+          </button>
+          <button class="view-toggle" id="showBacktestBtn" data-view="backtest" type="button">
+            <span class="view-kicker">Trust</span>
+            <span class="view-title">Can I Trust This?</span>
+            <span class="view-hint">See whether the signal is earning trust today before acting on it.</span>
+          </button>
+        </div>
+
+        <article class="card view-panel" id="panelTrend">
+          <div class="card-head">
+            <div>
+              <h2>Why this read</h2>
+              <p class="card-note" id="summaryText">Waiting for the latest market context.</p>
+            </div>
+            <div class="badge" id="windowInfo">Window: -</div>
+          </div>
+          <canvas id="priceChart" class="chart" width="760" height="360"></canvas>
+          <div class="chart-meta">
+            <span id="lastUpdated">Updated: -</span>
+            <span id="candleCount">Candles: -</span>
+          </div>
+          <section class="stats">
+            <article class="stat"><div class="label">Fast Trend</div><div class="value" id="shortSma">-</div></article>
+            <article class="stat"><div class="label">Base Trend</div><div class="value" id="longSma">-</div></article>
+            <article class="stat"><div class="label">Recent Push</div><div class="value" id="momentum">-</div></article>
+            <article class="stat"><div class="label">Market Heat</div><div class="value" id="volatility">-</div></article>
+            <article class="stat"><div class="label">Floor</div><div class="value" id="supportLevel">-</div></article>
+            <article class="stat"><div class="label">Ceiling</div><div class="value" id="resistanceLevel">-</div></article>
+          </section>
+        </article>
+
+        <article class="card view-panel" id="panelForecast">
+          <div class="card-head">
+            <div>
+              <h2>What to do now</h2>
+              <p class="card-note" id="decisionGuidance">Waiting for a fresh trade read.</p>
+            </div>
+            <div class="card-actions">
+              <button class="mini-button" type="button" onclick="saveCurrentSetup()">Save Setup</button>
+              <div class="badge" id="forecastBadge">Forecast</div>
+            </div>
+          </div>
+
+          <div class="forecast-main">
+            <div class="history">
+              <div class="card-note">Multi-read</div>
+              <div class="read-grid" id="multiReads"></div>
+            </div>
+
+            <div class="forecast-direction">
+              <div class="label">Best next step</div>
+              <div class="value" id="predDirection">-</div>
+              <p class="card-note" id="decisionSummary">Waiting for a fresh read.</p>
+              <div class="history-copy" id="traceMeta">Trace metadata will appear once a live read is available.</div>
+            </div>
+
+            <div class="prob">
+              <div class="prob-item">
+                <div class="prob-head"><span>Upside room</span><strong id="probUpText">-</strong></div>
+                <div class="bar bar-up"><span id="probUpBar"></span></div>
+              </div>
+              <div class="prob-item">
+                <div class="prob-head"><span>Downside risk</span><strong id="probDownText">-</strong></div>
+                <div class="bar bar-down"><span id="probDownBar"></span></div>
+              </div>
+            </div>
+
+            <div class="confidence">
+              <div class="mini">
+                <div class="label">Setup Quality</div>
+                <div class="value" id="predConfidence">-</div>
+              </div>
+              <div class="mini">
+                <div class="label">Risk Level</div>
+                <div class="value" id="forecastBias">-</div>
+              </div>
+              <div class="mini">
+                <div class="label">Reward / Risk</div>
+                <div class="value" id="rewardRisk">-</div>
+              </div>
+              <div class="mini callout">
+                <div class="label">What To Watch</div>
+                <div class="value" id="whatToWatch">-</div>
+              </div>
+            </div>
+
+            <div class="trade-grid">
+              <div class="trade-plan">
+                <div class="label">Entry</div>
+                <div class="value" id="entryLevel">-</div>
+                <div class="copy" id="entryPlan">Waiting for a clean entry read.</div>
+              </div>
+              <div class="trade-plan">
+                <div class="label">Invalidation</div>
+                <div class="value" id="invalidationLevel">-</div>
+                <div class="copy" id="invalidationPlan">Waiting for a clean invalidation level.</div>
+              </div>
+              <div class="trade-plan">
+                <div class="label">Target</div>
+                <div class="value" id="targetLevel">-</div>
+                <div class="copy" id="targetPlan">Waiting for a clean target level.</div>
+              </div>
+            </div>
+
+            <ul class="factors" id="factorList"></ul>
+
+            <div class="history">
+              <div class="card-note">My watch</div>
+              <div class="history-copy">Pin one saved read as your main watch if you want a single setup to keep coming back to.</div>
+              <div id="pinnedSetup"></div>
+            </div>
+            <div class="history">
+              <div class="card-note">Saved setups</div>
+              <div class="history-copy">Save a read you want to revisit. This stays local to your browser for now.</div>
+              <div id="savedSetups"></div>
+            </div>
+            <div class="history">
+              <div class="card-note">Compare saved setups</div>
+              <div class="history-copy">Pick any two saved reads and compare which one looks cleaner, safer, and more trustworthy right now.</div>
+              <div class="compare-selects">
+                <div>
+                  <label class="toolbar-label" for="compareSetupLeft">Left setup</label>
+                  <select id="compareSetupLeft" class="input"></select>
+                </div>
+                <div>
+                  <label class="toolbar-label" for="compareSetupRight">Right setup</label>
+                  <select id="compareSetupRight" class="input"></select>
+                </div>
+              </div>
+              <div class="history-copy" id="compareSetupsSummary">Save two reads and the comparison will appear here.</div>
+              <div class="compare-grid" id="compareSetupsGrid"></div>
+            </div>
+
+            <div class="history">
+              <div class="card-note">Alerts</div>
+              <div class="split-grid">
+                <div class="split-box">
+                  <div class="toggle-row">
+                    <div class="label">Bias flip alerts</div>
+                    <input id="biasFlipAlerts" type="checkbox" />
+                  </div>
+                  <div class="history-copy" id="alertState">Keep this on if you want the page to watch for live bias flips.</div>
+                </div>
+                <div class="split-box">
+                  <div class="label">Browser notifications</div>
+                  <button class="mini-button" type="button" onclick="requestBrowserAlerts()">Enable Browser Alerts</button>
+                  <div class="history-copy" id="browserAlertState">Browser alert permission has not been requested yet.</div>
+                </div>
+              </div>
+              <div class="card-note">Recent alerts</div>
+              <div id="alertFeed"></div>
+            </div>
+
+            <div class="history">
+              <div class="card-note">Recent edge</div>
+              <div class="performance-grid">
+                <div class="mini">
+                  <div class="label">Hit Rate</div>
+                  <div class="value" id="statsHitRate">-</div>
+                </div>
+                <div class="mini">
+                  <div class="label">Resolved Reads</div>
+                  <div class="value" id="statsResolved">-</div>
+                </div>
+                <div class="mini">
+                  <div class="label">Open Reads</div>
+                  <div class="value" id="statsOpen">-</div>
+                </div>
+              </div>
+              <div class="mini callout">
+                <div class="label">Recent Read</div>
+                <div class="value" id="statsSummary">No saved reads yet.</div>
+              </div>
+              <div class="split-grid">
+                <div class="split-box">
+                  <div class="label">Bias Breakdown</div>
+                  <div class="split-list" id="biasBreakdown"></div>
+                </div>
+                <div class="split-box">
+                  <div class="label">Setup Breakdown</div>
+                  <div class="split-list" id="setupBreakdown"></div>
+                </div>
+              </div>
+              <div class="card-note">Recent scorecard</div>
+              <div id="signalHistory"></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card view-panel" id="panelBacktest">
+          <div class="card-head">
+            <div>
+              <h2>Can I trust this today?</h2>
+              <p class="card-note" id="backtestSummary">Waiting for a recent walk-forward report.</p>
+            </div>
+            <div style="display: grid; gap: 10px; justify-items: end;">
+              <div class="badge" id="backtestBadge">Walk-forward</div>
+              <button class="button secondary" type="button" onclick="exportBacktest()">Export CSV</button>
+            </div>
+          </div>
+          <div class="state-banner hidden" id="trustBanner" style="margin-top: 14px;">
+            <div class="state-banner-title" id="trustBannerTitle">Trust warming up</div>
+            <div class="state-banner-body" id="trustBannerBody">Bitcoin Trend needs more walk-forward history before the trust read means much.</div>
+          </div>
+
+          <div class="backtest-grid">
+            <article class="mini"><div class="label">Sample</div><div class="value" id="backtestSample">-</div></article>
+            <article class="mini"><div class="label">Hit Rate</div><div class="value" id="backtestHitRate">-</div></article>
+            <article class="mini"><div class="label">Long Hit Rate</div><div class="value" id="backtestLongHitRate">-</div></article>
+            <article class="mini"><div class="label">Short Hit Rate</div><div class="value" id="backtestShortHitRate">-</div></article>
+            <article class="mini"><div class="label">Avg Edge / Read</div><div class="value" id="backtestAvgEdge">-</div></article>
+            <article class="mini"><div class="label">Cumulative Edge</div><div class="value" id="backtestCumEdge">-</div></article>
+            <article class="mini"><div class="label">Max Drawdown</div><div class="value" id="backtestMaxDd">-</div></article>
+            <article class="mini"><div class="label">Avg Reward / Risk</div><div class="value" id="backtestAvgRr">-</div></article>
+          </div>
+
+          <div class="history" style="margin-top: 16px;">
+            <div class="card-note">Champion vs Challenger</div>
+            <div class="split-grid">
+              <div class="split-box">
+                <div class="label" id="shadowChampionLabel">Champion</div>
+                <div class="split-list" id="shadowChampion"></div>
+              </div>
+              <div class="split-box">
+                <div class="label" id="shadowChallengerLabel">Challenger</div>
+                <div class="split-list" id="shadowChallenger"></div>
+              </div>
+            </div>
+            <div class="history-copy" id="shadowSummary">Champion-vs-challenger comparison will appear with the next trust report.</div>
+            <div class="history-copy" id="shadowDecision">Promotion decision will appear with the next trust report.</div>
+            <div class="split-list" id="shadowGates" style="margin-top: 10px;"></div>
+          </div>
+
+          <div class="history" style="margin-top: 16px;">
+            <div class="card-note">Regime-specific read</div>
+            <div class="split-grid">
+              <div class="split-box">
+                <div class="label">Trend regime</div>
+                <div class="history-copy" id="regimeTrendSummary">Trend regime comparison will appear with the next trust report.</div>
+                <div class="split-list" id="regimeTrend"></div>
+              </div>
+              <div class="split-box">
+                <div class="label">Sideways regime</div>
+                <div class="history-copy" id="regimeSidewaysSummary">Sideways regime comparison will appear with the next trust report.</div>
+                <div class="split-list" id="regimeSideways"></div>
+              </div>
+            </div>
+          </div>
+
+          <details class="audit-panel">
+            <summary class="audit-toggle">
+              <div>
+                <div class="label">Audit details</div>
+                <div class="audit-copy">Open this only if you want the run-level evidence behind the trust summary.</div>
+              </div>
+              <div class="badge">Optional</div>
+            </summary>
+            <div class="audit-body">
+              <div class="history-copy" id="backtestTrace">Trace metadata will appear once a walk-forward report is ready.</div>
+              <div id="backtestRuns"></div>
+            </div>
+          </details>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      const FALLBACK_BASE = "http://127.0.0.1:8765";
+      const BACKTEST_SAMPLE_SIZE = 24;
+      const SAVED_SETUPS_KEY = "btc_trend_saved_setups";
+      const ALERT_PREFS_KEY = "btc_trend_alert_prefs";
+      const ALERT_FEED_KEY = "btc_trend_alert_feed";
+      const LAST_BIAS_STATE_KEY = "btc_trend_last_bias_state";
+      const PINNED_SETUP_KEY = "btc_trend_pinned_setup";
+      const SAVED_COMPARE_KEY = "btc_trend_saved_compare";
+      const USER_MODE_KEY = "btc_trend_user_mode";
+      const ONBOARDING_DISMISSED_KEY = "btc_trend_onboarding_dismissed";
+      const qs = new URLSearchParams(window.location.search);
+      const urlApiKey = qs.get("read_api_key") || "";
+      const urlSource = qs.get("source") || "";
+      let apiBase = "";
+      let apiKey = urlApiKey || localStorage.getItem("btc_trend_api_key") || "";
+      let dataSource = urlSource || localStorage.getItem("btc_trend_source") || "coinbase-exchange:BTC-USD";
+      let userMode = loadUserMode();
+      let latestLiveSnapshot = null;
+
+      function fmtMoney(value) {
+        return `$${Number(value).toLocaleString(undefined, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
+      }
+
+      function fmtPct(value) {
+        return `${Number(value).toFixed(2)}%`;
+      }
+
+      function fmtSignedPct(value) {
+        const number = Number(value || 0);
+        return `${number >= 0 ? "+" : ""}${number.toFixed(2)}%`;
+      }
+
+      function fmtTradeLevel(value, fallback = "WAIT") {
+        return value === null || value === undefined ? fallback : fmtMoney(value);
+      }
+
+      function fmtRiskReward(value) {
+        return value === null || value === undefined ? "WAIT" : `${Number(value).toFixed(2)}R`;
+      }
+
+      function recommendationLabel(value) {
+        if (value === "promote_challenger") return "Promote Challenger";
+        if (value === "collect_more_data") return "Collect More Data";
+        return "Hold Champion";
+      }
+
+      function gateStatusLabel(value) {
+        if (value === "pass") return "PASS";
+        if (value === "warming_up") return "WARMING";
+        return "HOLD";
+      }
+
+      function regimeLabel(value) {
+        return value === "sideways" ? "Sideways regime" : "Trend regime";
+      }
+
+      function regimeSummaryText(item) {
+        if (!item || !item.sample_size) {
+          return "Still warming up. More walk-forward windows are needed before this regime read means much.";
+        }
+
+        if (item.regime === "sideways") {
+          if (Number(item.cumulative_edge_delta || 0) >= 0 && Number(item.max_drawdown_delta || 0) <= 0) {
+            return "Challenger is holding up in chop so far without leaking extra drawdown.";
+          }
+          return "Challenger is still leaking edge or drawdown in chop, so the champion remains safer here.";
+        }
+
+        if (Number(item.challenger_window_win_rate || 0) >= 55 && Number(item.cumulative_edge_delta || 0) >= 0) {
+          return "Challenger is reading directional conditions well enough to be taken seriously in trend.";
+        }
+        return "Challenger is not yet consistent enough in directional conditions to replace the champion.";
+      }
+
+      function readSourceInput() {
+        return (document.getElementById("sourceInput").value || "").trim();
+      }
+
+      function saveApiKey() {
+        apiKey = (document.getElementById("apiKeyInput").value || "").trim();
+        dataSource = readSourceInput();
+        localStorage.setItem("btc_trend_api_key", apiKey);
+        localStorage.setItem("btc_trend_source", dataSource);
+      }
+
+      function authHeaders(extraHeaders = {}) {
+        const headers = { "Content-Type": "application/json", ...extraHeaders };
+        if (apiKey) headers["X-API-Key"] = apiKey;
+        return headers;
+      }
+
+      async function apiRequest(path, options = {}) {
+        const tries = apiCandidates(path);
+
+        let lastErr = null;
+        for (const url of tries) {
+          try {
+            const response = await fetch(url, {
+              cache: "no-store",
+              headers: authHeaders(options.headers || {}),
+              ...options,
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const data = await response.json();
+            if (url.startsWith("http")) {
+              const parsed = new URL(url);
+              apiBase = `${parsed.protocol}//${parsed.host}`;
+            } else if (url.startsWith("/api")) {
+              apiBase = "/api";
+            }
+            return data;
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error("Unable to reach API");
+      }
+
+      function apiCandidates(path) {
+        const tries = [];
+        if (apiBase) tries.push(`${apiBase}${path}`);
+        tries.push(`/api${path}`);
+        tries.push(`${FALLBACK_BASE}${path}`);
+        return tries;
+      }
+
+      function buildPath(path, params = {}) {
+        const url = new URL(path, window.location.origin);
+        Object.entries(params).forEach(([key, value]) => {
+          if (value !== null && value !== undefined && value !== "") {
+            url.searchParams.set(key, String(value));
+          }
+        });
+        return `${url.pathname}${url.search}`;
+      }
+
+      async function apiBlob(path, options = {}) {
+        const tries = apiCandidates(path);
+        let lastErr = null;
+        for (const url of tries) {
+          try {
+            const response = await fetch(url, {
+              cache: "no-store",
+              headers: authHeaders(options.headers || {}),
+              ...options,
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const blob = await response.blob();
+            if (url.startsWith("http")) {
+              const parsed = new URL(url);
+              apiBase = `${parsed.protocol}//${parsed.host}`;
+            } else if (url.startsWith("/api")) {
+              apiBase = "/api";
+            }
+            return { blob, response };
+          } catch (err) {
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error("Unable to reach API");
+      }
+
+      function setStatus(ok, text) {
+        const status = document.getElementById("status");
+        status.innerHTML = `<span class="dot"></span>${text}`;
+        status.style.borderColor = ok ? "rgba(67,212,135,0.35)" : "rgba(255,107,107,0.35)";
+      }
+
+      function setBanner(rootId, title, body, tone = "warn") {
+        const root = document.getElementById(rootId);
+        root.className = `state-banner ${tone}`;
+        document.getElementById(`${rootId}Title`).textContent = title;
+        document.getElementById(`${rootId}Body`).textContent = body;
+      }
+
+      function hideBanner(rootId) {
+        document.getElementById(rootId).className = "state-banner hidden";
+      }
+
+      function renderDisconnectedState() {
+        if (latestLiveSnapshot) {
+          return;
+        }
+        document.getElementById("heroAction").textContent = "WAIT";
+        document.getElementById("heroAction").className = "hero-action flat";
+        document.getElementById("heroActionCopy").textContent = "The live feed is down, so there is no fresh action read right now.";
+        document.getElementById("heroTrust").textContent = "Trust read is unavailable until the feed comes back.";
+        document.getElementById("heroWatch").textContent = "Bring the API and collector back, then run the forecast again.";
+        document.getElementById("trendNarrative").textContent = "Bitcoin Trend is waiting for the live feed to respond.";
+        document.getElementById("decisionGuidance").textContent = "No fresh trade read is available because the live feed is down.";
+        document.getElementById("decisionSummary").textContent = "Reconnect the API and collector before acting on this page again.";
+        document.getElementById("backtestSummary").textContent = "Trust read is unavailable while the live feed is down.";
+      }
+
+      function directionClass(direction) {
+        if (direction === "up") return "up";
+        if (direction === "down") return "down";
+        return "flat";
+      }
+
+      function biasLabel(bias, direction) {
+        if (bias === "long") return "LONG BIAS";
+        if (bias === "short") return "SHORT BIAS";
+        if (direction === "up") return "LONG BIAS";
+        if (direction === "down") return "SHORT BIAS";
+        return "WAIT";
+      }
+
+      function trendChip(direction) {
+        if (direction === "up") return "Long bias";
+        if (direction === "down") return "Short bias";
+        return "Wait";
+      }
+
+      function outcomeLabel(status) {
+        if (status === "right") return "Right";
+        if (status === "wrong") return "Wrong";
+        if (status === "flat") return "Flat";
+        return "Open";
+      }
+
+      function actionLabel(prediction) {
+        if (prediction.bias === "long") return "LEAN LONG";
+        if (prediction.bias === "short") return "LEAN SHORT";
+        return "WAIT";
+      }
+
+      function loadUserMode() {
+        const raw = (localStorage.getItem(USER_MODE_KEY) || "balanced").trim().toLowerCase();
+        if (raw === "conservative" || raw === "aggressive") return raw;
+        return "balanced";
+      }
+
+      function persistUserMode(mode) {
+        localStorage.setItem(USER_MODE_KEY, mode);
+      }
+
+      function onboardingDismissed() {
+        return localStorage.getItem(ONBOARDING_DISMISSED_KEY) === "true";
+      }
+
+      function dismissOnboarding() {
+        localStorage.setItem(ONBOARDING_DISMISSED_KEY, "true");
+        renderOnboarding();
+      }
+
+      function renderOnboarding() {
+        const banner = document.getElementById("onboardingBanner");
+        banner.style.display = onboardingDismissed() ? "none" : "flex";
+      }
+
+      function userModeLabel(mode) {
+        if (mode === "conservative") return "Conservative";
+        if (mode === "aggressive") return "Aggressive";
+        return "Balanced";
+      }
+
+      function userModeDescription(mode) {
+        if (mode === "conservative") {
+          return "Conservative mode filters out weaker reads and asks the market to prove itself first.";
+        }
+        if (mode === "aggressive") {
+          return "Aggressive mode is willing to act earlier, but expects tighter risk control and faster invalidation.";
+        }
+        return "Balanced mode keeps the default read and trust framing.";
+      }
+
+      function setupQualityScore(value) {
+        if (value === "A") return 3;
+        if (value === "B") return 2;
+        if (value === "C") return 1;
+        return 0;
+      }
+
+      function riskLevelScore(value) {
+        if (value === "low") return 3;
+        if (value === "medium") return 2;
+        if (value === "high") return 1;
+        return 0;
+      }
+
+      function trustRecommendationScore(value) {
+        if ((value || "").includes("Promote")) return 3;
+        if ((value || "").includes("Hold")) return 2;
+        if ((value || "").includes("Collect")) return 1;
+        return 0;
+      }
+
+      function rewardRiskScore(value) {
+        const numeric = Number(value || 0);
+        if (!Number.isFinite(numeric)) return 0;
+        return Math.max(0, Math.min(numeric, 3));
+      }
+
+      function savedSetupStrength(item) {
+        return (
+          setupQualityScore(item.setup_quality) * 2 +
+          riskLevelScore(item.risk_level) * 1.5 +
+          trustRecommendationScore(item.trust_recommendation) * 2 +
+          rewardRiskScore(item.risk_reward_ratio)
+        );
+      }
+
+      function loadSavedCompare() {
+        try {
+          const raw = localStorage.getItem(SAVED_COMPARE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            left_id: typeof parsed.left_id === "string" ? parsed.left_id : "",
+            right_id: typeof parsed.right_id === "string" ? parsed.right_id : "",
+          };
+        } catch (err) {
+          return { left_id: "", right_id: "" };
+        }
+      }
+
+      function persistSavedCompare(value) {
+        localStorage.setItem(SAVED_COMPARE_KEY, JSON.stringify({
+          left_id: (value || {}).left_id || "",
+          right_id: (value || {}).right_id || "",
+        }));
+      }
+
+      function loadPinnedSetupId() {
+        return (localStorage.getItem(PINNED_SETUP_KEY) || "").trim();
+      }
+
+      function persistPinnedSetupId(setupId) {
+        if (setupId) {
+          localStorage.setItem(PINNED_SETUP_KEY, setupId);
+          return;
+        }
+        localStorage.removeItem(PINNED_SETUP_KEY);
+      }
+
+      function loadPinnedSetup() {
+        const pinnedId = loadPinnedSetupId();
+        if (!pinnedId) {
+          return null;
+        }
+        return loadSavedSetups().find((item) => item.id === pinnedId) || null;
+      }
+
+      function pinnedSetupMatchesContext(source, lookback, forecast_horizon) {
+        const pinned = loadPinnedSetup();
+        if (!pinned) {
+          return { pinned: null, matches: true };
+        }
+        const matches = (
+          (pinned.source || "") === (source || "") &&
+          Number(pinned.lookback || 0) === Number(lookback || 0) &&
+          Number(pinned.forecast_horizon || 0) === Number(forecast_horizon || 0)
+        );
+        return { pinned, matches };
+      }
+
+      function trustRecommendation(report) {
+        return report && report.shadow_comparison ? report.shadow_comparison.recommendation : "";
+      }
+
+      function confidenceGate(prediction, backtest) {
+        const recommendation = trustRecommendation(backtest);
+        const sampleSize = Number((backtest || {}).sample_size || 0);
+        const hitRate = Number((backtest || {}).hit_rate || 0);
+        return {
+          weak_trust: !backtest || recommendation === "collect_more_data" || sampleSize < 12 || hitRate < 45,
+          recommendation,
+        };
+      }
+
+      function displayDecision(prediction, backtest = null) {
+        const baseLabel = actionLabel(prediction);
+        const baseGuidance = prediction.guidance || prediction.summary;
+        const baseSummary = prediction.summary || prediction.guidance || "Wait for the next clean read.";
+        const gate = confidenceGate(prediction, backtest);
+        const weakSetup = prediction.setup_quality === "C";
+        const highRisk = prediction.risk_level === "high";
+        const neutral = prediction.bias !== "long" && prediction.bias !== "short";
+
+        if (userMode === "conservative") {
+          if (neutral || weakSetup || highRisk || gate.weak_trust) {
+            return {
+              label: "WAIT",
+              direction: "sideways",
+              guidance: gate.weak_trust
+                ? "Trust is still warming up. Let price confirm before taking fresh risk."
+                : "This read is not clean enough for a conservative entry yet. Wait for a better retest or a lower-risk break.",
+              summary: "Conservative mode is standing down until the read is cleaner and easier to trust.",
+            };
+          }
+
+          return {
+            label: baseLabel,
+            direction: prediction.direction,
+            guidance: `${baseGuidance} Conservative mode says this is clean enough only if invalidation is respected.`,
+            summary: "Conservative mode is okay with this read because the setup is clean enough and risk is still defined.",
+          };
+        }
+
+        if (userMode === "aggressive") {
+          if (neutral) {
+            return {
+              label: "WAIT",
+              direction: "sideways",
+              guidance: "There is no clean directional edge yet. Aggressive mode still waits for the first real break.",
+              summary: "Aggressive mode is on, but this market is still too neutral to press.",
+            };
+          }
+
+          return {
+            label: baseLabel,
+            direction: prediction.direction,
+            guidance: `${baseGuidance} Aggressive mode is willing to move earlier, so keep size tighter and react fast if invalidation breaks.`,
+            summary: highRisk
+              ? "Aggressive mode is still interested, but this is an earlier and riskier read than usual."
+              : "Aggressive mode is comfortable acting on this read before the move gets too mature.",
+          };
+        }
+
+        return {
+          label: baseLabel,
+          direction: prediction.direction,
+          guidance: baseGuidance,
+          summary: baseSummary,
+        };
+      }
+
+      function renderUserMode() {
+        document.querySelectorAll(".mode-button").forEach((button) => {
+          button.classList.toggle("active", button.dataset.mode === userMode);
+        });
+        document.getElementById("userModeCopy").textContent = userModeDescription(userMode);
+      }
+
+      function drawPriceChart(canvas, candles) {
+        const ctx = canvas.getContext("2d");
+        const width = canvas.width;
+        const height = canvas.height;
+        const pad = 24;
+        ctx.clearRect(0, 0, width, height);
+        if (!candles.length) return;
+
+        const values = candles.map((candle) => candle.close_price);
+        const minValue = Math.min(...values);
+        const maxValue = Math.max(...values);
+        const range = Math.max(maxValue - minValue, 1);
+
+        const xAt = (index) => pad + (index / Math.max(1, candles.length - 1)) * (width - pad * 2);
+        const yAt = (value) => height - pad - ((value - minValue) / range) * (height - pad * 2);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 4; i += 1) {
+          const y = pad + (i / 3) * (height - pad * 2);
+          ctx.beginPath();
+          ctx.moveTo(pad, y);
+          ctx.lineTo(width - pad, y);
+          ctx.stroke();
+        }
+
+        const gradient = ctx.createLinearGradient(0, pad, 0, height - pad);
+        gradient.addColorStop(0, "rgba(255, 181, 77, 0.36)");
+        gradient.addColorStop(1, "rgba(103, 186, 255, 0.04)");
+
+        ctx.beginPath();
+        values.forEach((value, index) => {
+          const x = xAt(index);
+          const y = yAt(value);
+          if (index === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = "#ffb54d";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.lineTo(width - pad, height - pad);
+        ctx.lineTo(pad, height - pad);
+        ctx.closePath();
+        ctx.fillStyle = gradient;
+        ctx.fill();
+      }
+
+      function renderSummary(summary, recent, latest) {
+        document.getElementById("latestPrice").textContent = fmtMoney(summary.latest_close_price);
+
+        const changeEl = document.getElementById("recentChange");
+        changeEl.textContent = `${fmtPct(summary.recent_change_pct)} move`;
+        changeEl.className = summary.recent_change_pct >= 0 ? "up" : "down";
+
+        const directionEl = document.getElementById("trendDirection");
+        directionEl.textContent = trendChip(summary.trend_direction);
+        directionEl.className = directionClass(summary.trend_direction);
+
+        document.getElementById("trendStrength").textContent = `${summary.trend_strength_score.toFixed(0)}/100 conviction`;
+        document.getElementById("trendNarrative").textContent = summary.market_read || summary.narrative;
+        document.getElementById("heroWatch").textContent = summary.what_to_watch || "Waiting for the next level to watch.";
+        document.getElementById("latestSource").textContent = `Source ${latest.source} | ${new Date(latest.timestamp).toLocaleString()}`;
+
+        document.getElementById("shortSma").textContent = fmtMoney(summary.short_sma);
+        document.getElementById("longSma").textContent = fmtMoney(summary.long_sma);
+        document.getElementById("momentum").textContent = fmtPct(summary.momentum_pct);
+        document.getElementById("volatility").textContent = fmtPct(summary.volatility_pct);
+        document.getElementById("supportLevel").textContent = fmtMoney(summary.support_level);
+        document.getElementById("resistanceLevel").textContent = fmtMoney(summary.resistance_level);
+
+        document.getElementById("summaryText").textContent = summary.market_read || summary.narrative;
+        document.getElementById("windowInfo").textContent = `${recent.length}-candle read`;
+        document.getElementById("lastUpdated").textContent = `Updated ${new Date().toLocaleTimeString()}`;
+        document.getElementById("candleCount").textContent = `${recent.length} candles tracked`;
+
+        drawPriceChart(document.getElementById("priceChart"), recent);
+      }
+
+      function renderPrediction(prediction) {
+        const nextDecision = displayDecision(prediction, latestLiveSnapshot ? latestLiveSnapshot.backtest : null);
+        const directionEl = document.getElementById("predDirection");
+        directionEl.textContent = nextDecision.label;
+        directionEl.className = `value ${directionClass(nextDecision.direction)}`;
+        const heroAction = document.getElementById("heroAction");
+        heroAction.textContent = nextDecision.label;
+        heroAction.className = `hero-action ${directionClass(nextDecision.direction)}`;
+        document.getElementById("heroActionCopy").textContent = nextDecision.guidance;
+
+        document.getElementById("forecastBadge").textContent = `${prediction.setup_quality} setup - ${prediction.risk_level} risk - ${userModeLabel(userMode)} mode`;
+        document.getElementById("probUpText").textContent = fmtPct(prediction.probability_up);
+        document.getElementById("probDownText").textContent = fmtPct(prediction.probability_down);
+        document.getElementById("probUpBar").style.width = `${prediction.probability_up}%`;
+        document.getElementById("probDownBar").style.width = `${prediction.probability_down}%`;
+        document.getElementById("predConfidence").textContent = prediction.setup_quality;
+        document.getElementById("forecastBias").textContent = prediction.risk_level.toUpperCase();
+        document.getElementById("rewardRisk").textContent = fmtRiskReward(prediction.risk_reward_ratio);
+        document.getElementById("decisionGuidance").textContent = nextDecision.guidance;
+        document.getElementById("decisionSummary").textContent = nextDecision.summary;
+        document.getElementById("whatToWatch").textContent = prediction.what_to_watch || "Wait for a cleaner price move before taking fresh risk.";
+        document.getElementById("entryLevel").textContent = fmtTradeLevel(prediction.entry_level);
+        document.getElementById("invalidationLevel").textContent = fmtTradeLevel(prediction.invalidation_level);
+        document.getElementById("targetLevel").textContent = fmtTradeLevel(prediction.target_level);
+        document.getElementById("entryPlan").textContent = prediction.entry_plan || "Waiting for a clean entry read.";
+        document.getElementById("invalidationPlan").textContent = prediction.invalidation_plan || "Waiting for a clean invalidation level.";
+        document.getElementById("targetPlan").textContent = prediction.target_plan || "Waiting for a clean target level.";
+        document.getElementById("traceMeta").textContent = prediction.model_version && prediction.run_id
+          ? `Engine ${prediction.model_version} | Run ${prediction.run_id}`
+          : "Trace metadata is not available for this read yet.";
+        const factorList = document.getElementById("factorList");
+        factorList.innerHTML = "";
+        (prediction.factors || []).slice(0, 4).forEach((factor) => {
+          const li = document.createElement("li");
+          li.textContent = factor;
+          factorList.appendChild(li);
+        });
+      }
+
+      function renderSignalStats(stats) {
+        document.getElementById("statsHitRate").textContent = `${Number(stats.hit_rate || 0).toFixed(0)}%`;
+        document.getElementById("statsResolved").textContent = `${stats.resolved_signals || 0}`;
+        document.getElementById("statsOpen").textContent = `${stats.pending_signals || 0}`;
+        document.getElementById("statsSummary").textContent = stats.summary || "No saved reads yet.";
+      }
+
+      function renderMultiReads(payload) {
+        const root = document.getElementById("multiReads");
+        root.innerHTML = "";
+
+        (payload.reads || []).forEach((read) => {
+          const nextDecision = displayDecision(read, null);
+          const card = document.createElement("div");
+          card.className = "read-card";
+
+          const eyebrow = document.createElement("div");
+          eyebrow.className = "eyebrow";
+          eyebrow.textContent = `${read.label} read`;
+
+          const title = document.createElement("div");
+          title.className = `title ${directionClass(nextDecision.direction)}`;
+          title.textContent = nextDecision.label;
+
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = `${read.setup_quality} setup - ${read.risk_level} risk - ${read.lookback}/${read.forecast_horizon}`;
+
+          const tradeMeta = document.createElement("div");
+          tradeMeta.className = "meta";
+          tradeMeta.textContent = read.entry_level !== null && read.entry_level !== undefined
+            ? `Entry ${fmtMoney(read.entry_level)} -> Target ${fmtTradeLevel(read.target_level, "-")} - ${fmtRiskReward(read.risk_reward_ratio)}`
+            : read.entry_plan;
+
+          card.appendChild(eyebrow);
+          card.appendChild(title);
+          card.appendChild(meta);
+          card.appendChild(tradeMeta);
+          root.appendChild(card);
+        });
+      }
+
+      function renderSavedSetups(items) {
+        const root = document.getElementById("savedSetups");
+        root.innerHTML = "";
+        const pinnedSetupId = loadPinnedSetupId();
+
+        renderPinnedSetup(items || []);
+
+        (items || []).forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+
+          const status = document.createElement("div");
+          status.className = "history-status pending";
+          status.textContent = "Saved";
+
+          const main = document.createElement("div");
+          main.className = "history-main";
+
+          const title = document.createElement("div");
+          title.className = "history-title";
+          title.textContent = `${item.action} - ${item.setup_quality} setup`;
+
+          const copy = document.createElement("div");
+          copy.className = "history-copy";
+          copy.textContent = `${fmtMoney(item.latest_close_price)} | ${item.guidance || item.summary}`;
+
+          const trust = document.createElement("div");
+          trust.className = "history-copy";
+          trust.textContent = `${item.trust_recommendation} | ${item.trust_summary}`;
+
+          main.appendChild(title);
+          main.appendChild(copy);
+          main.appendChild(trust);
+
+          const meta = document.createElement("div");
+          meta.className = "history-meta";
+          meta.innerHTML = `${new Date(item.saved_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}<br>${item.risk_level.toUpperCase()} risk<br>${userModeLabel(item.user_mode || "balanced")} mode<br>${item.source}`;
+
+          const actions = document.createElement("div");
+          actions.className = "inline-actions";
+
+          const loadButton = document.createElement("button");
+          loadButton.type = "button";
+          loadButton.className = "mini-button";
+          loadButton.textContent = "Recheck";
+          loadButton.addEventListener("click", () => recheckSavedSetup(item.id));
+
+          const pinButton = document.createElement("button");
+          pinButton.type = "button";
+          pinButton.className = "mini-button";
+          pinButton.textContent = item.id === pinnedSetupId ? "Watching" : "Watch";
+          pinButton.addEventListener("click", () => pinSavedSetup(item.id));
+
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "mini-button";
+          removeButton.textContent = "Remove";
+          removeButton.addEventListener("click", () => removeSavedSetup(item.id));
+
+          actions.appendChild(loadButton);
+          actions.appendChild(pinButton);
+          actions.appendChild(removeButton);
+          meta.appendChild(actions);
+
+          row.appendChild(status);
+          row.appendChild(main);
+          row.appendChild(meta);
+          root.appendChild(row);
+        });
+
+        if (!root.childElementCount) {
+          root.innerHTML = "<div class=\"history-copy\">No saved setups yet. Save a live read you want to revisit.</div>";
+        }
+        renderSavedSetupCompare(items || []);
+      }
+
+      function renderPinnedSetup(items) {
+        const root = document.getElementById("pinnedSetup");
+        root.innerHTML = "";
+        const pinnedId = loadPinnedSetupId();
+        const pinnedItem = (items || []).find((item) => item.id === pinnedId);
+
+        if (!pinnedItem) {
+          if (pinnedId) {
+            persistPinnedSetupId("");
+          }
+          root.innerHTML = "<div class=\"history-copy\">No watch pinned yet. Use `Watch` on any saved setup you care about.</div>";
+          return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "watch-card";
+
+        const head = document.createElement("div");
+        head.className = "watch-head";
+
+        const titleWrap = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "watch-title";
+        title.textContent = `${pinnedItem.action} | ${pinnedItem.setup_quality} setup`;
+        const meta = document.createElement("div");
+        meta.className = "watch-meta";
+        meta.textContent = `${new Date(pinnedItem.saved_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} | ${pinnedItem.source}`;
+        titleWrap.appendChild(title);
+        titleWrap.appendChild(meta);
+
+        const badge = document.createElement("div");
+        badge.className = "badge";
+        badge.textContent = "Watching";
+        head.appendChild(titleWrap);
+        head.appendChild(badge);
+
+        const summary = document.createElement("div");
+        summary.className = "history-copy";
+        summary.textContent = pinnedItem.guidance || pinnedItem.summary;
+
+        const trust = document.createElement("div");
+        trust.className = "history-copy";
+        trust.textContent = `${pinnedItem.trust_recommendation} | ${pinnedItem.trust_summary}`;
+
+        const watchContext = document.createElement("div");
+        watchContext.className = "history-copy";
+        const watchMatch = pinnedSetupMatchesContext(dataSource, Number(document.getElementById("lookback").value || 48), Number(document.getElementById("horizon").value || 6));
+        watchContext.textContent = watchMatch.matches
+          ? "Bias flip alerts are following this watch right now."
+          : "Bias flip alerts are pinned to this watch, but the page is on a different lens right now.";
+
+        const rows = document.createElement("div");
+        rows.className = "compare-rows";
+        [
+          ["Mode", userModeLabel(pinnedItem.user_mode || "balanced")],
+          ["Risk", pinnedItem.risk_level.toUpperCase()],
+          ["Reward / Risk", fmtRiskReward(pinnedItem.risk_reward_ratio)],
+          ["Entry", fmtTradeLevel(pinnedItem.entry_level)],
+          ["Target", fmtTradeLevel(pinnedItem.target_level)],
+        ].forEach(([labelText, valueText]) => {
+          const row = document.createElement("div");
+          row.className = "compare-row";
+          const label = document.createElement("span");
+          label.textContent = labelText;
+          const value = document.createElement("strong");
+          value.textContent = valueText;
+          row.appendChild(label);
+          row.appendChild(value);
+          rows.appendChild(row);
+        });
+
+        const actions = document.createElement("div");
+        actions.className = "inline-actions";
+
+        const recheckButton = document.createElement("button");
+        recheckButton.type = "button";
+        recheckButton.className = "mini-button";
+        recheckButton.textContent = "Recheck";
+        recheckButton.addEventListener("click", () => recheckSavedSetup(pinnedItem.id));
+
+        const unpinButton = document.createElement("button");
+        unpinButton.type = "button";
+        unpinButton.className = "mini-button";
+        unpinButton.textContent = "Unwatch";
+        unpinButton.addEventListener("click", () => unpinSavedSetup());
+
+        actions.appendChild(recheckButton);
+        actions.appendChild(unpinButton);
+
+        card.appendChild(head);
+        card.appendChild(summary);
+        card.appendChild(trust);
+        card.appendChild(watchContext);
+        card.appendChild(rows);
+        card.appendChild(actions);
+        root.appendChild(card);
+      }
+
+      function savedSetupOptionLabel(item) {
+        return `${new Date(item.saved_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} | ${item.action} | ${item.source}`;
+      }
+
+      function compareWinner(leftItem, rightItem) {
+        const leftStrength = savedSetupStrength(leftItem);
+        const rightStrength = savedSetupStrength(rightItem);
+        const difference = Math.abs(leftStrength - rightStrength);
+
+        if (difference < 1) {
+          return {
+            winner: "",
+            summary: "These two saved reads are close enough that there is no clear winner yet. Pick based on source, timing, and the plan you are more willing to follow.",
+          };
+        }
+
+        const winner = leftStrength > rightStrength ? "left" : "right";
+        const winningItem = winner === "left" ? leftItem : rightItem;
+        const losingItem = winner === "left" ? rightItem : leftItem;
+        const reasons = [];
+
+        if (setupQualityScore(winningItem.setup_quality) > setupQualityScore(losingItem.setup_quality)) {
+          reasons.push("cleaner setup");
+        }
+        if (riskLevelScore(winningItem.risk_level) > riskLevelScore(losingItem.risk_level)) {
+          reasons.push("lower risk");
+        }
+        if (trustRecommendationScore(winningItem.trust_recommendation) > trustRecommendationScore(losingItem.trust_recommendation)) {
+          reasons.push("stronger trust read");
+        }
+        if (rewardRiskScore(winningItem.risk_reward_ratio) > rewardRiskScore(losingItem.risk_reward_ratio) + 0.25) {
+          reasons.push("better reward/risk");
+        }
+
+        const reasonText = reasons.length ? reasons.slice(0, 2).join(" and ") : "a slightly stronger overall profile";
+        return {
+          winner,
+          summary: `${winner === "left" ? "Left" : "Right"} setup currently looks better because it has ${reasonText}.`,
+        };
+      }
+
+      function renderSavedSetupCompare(items) {
+        const leftSelect = document.getElementById("compareSetupLeft");
+        const rightSelect = document.getElementById("compareSetupRight");
+        const summary = document.getElementById("compareSetupsSummary");
+        const grid = document.getElementById("compareSetupsGrid");
+
+        leftSelect.innerHTML = "";
+        rightSelect.innerHTML = "";
+        grid.innerHTML = "";
+
+        if ((items || []).length < 2) {
+          summary.textContent = "Save at least two reads to compare them here.";
+          leftSelect.innerHTML = "<option value=\"\">Need 2 saved reads</option>";
+          rightSelect.innerHTML = "<option value=\"\">Need 2 saved reads</option>";
+          return;
+        }
+
+        const savedCompare = loadSavedCompare();
+        let leftId = savedCompare.left_id;
+        let rightId = savedCompare.right_id;
+        const itemIds = items.map((item) => item.id);
+
+        if (!itemIds.includes(leftId)) {
+          leftId = items[0].id;
+        }
+        if (!itemIds.includes(rightId) || rightId === leftId) {
+          rightId = items.find((item) => item.id !== leftId)?.id || "";
+        }
+
+        const fillOptions = (selectEl, currentId) => {
+          items.forEach((item) => {
+            const option = document.createElement("option");
+            option.value = item.id;
+            option.textContent = savedSetupOptionLabel(item);
+            option.selected = item.id === currentId;
+            selectEl.appendChild(option);
+          });
+        };
+
+        fillOptions(leftSelect, leftId);
+        fillOptions(rightSelect, rightId);
+        persistSavedCompare({ left_id: leftId, right_id: rightId });
+
+        const leftItem = items.find((item) => item.id === leftId);
+        const rightItem = items.find((item) => item.id === rightId);
+
+        if (!leftItem || !rightItem || leftItem.id === rightItem.id) {
+          summary.textContent = "Pick two different saved reads to compare them.";
+          return;
+        }
+
+        const comparison = compareWinner(leftItem, rightItem);
+        summary.textContent = comparison.summary;
+
+        const renderCard = (item, side) => {
+          const card = document.createElement("div");
+          card.className = `compare-card${comparison.winner === side ? " active" : ""}`;
+
+          const head = document.createElement("div");
+          head.className = "compare-head";
+
+          const titleWrap = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "compare-title";
+          title.textContent = `${item.action} | ${item.setup_quality} setup`;
+          const meta = document.createElement("div");
+          meta.className = "compare-meta";
+          meta.textContent = `${new Date(item.saved_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })} | ${item.source}`;
+          titleWrap.appendChild(title);
+          titleWrap.appendChild(meta);
+
+          const badge = document.createElement("div");
+          badge.className = "badge";
+          badge.textContent = comparison.winner === side ? "Stronger now" : "Saved";
+          head.appendChild(titleWrap);
+          head.appendChild(badge);
+
+          const rows = document.createElement("div");
+          rows.className = "compare-rows";
+          [
+            ["Mode", userModeLabel(item.user_mode || "balanced")],
+            ["Risk", item.risk_level.toUpperCase()],
+            ["Trust", item.trust_recommendation],
+            ["Reward / Risk", fmtRiskReward(item.risk_reward_ratio)],
+            ["Entry", fmtTradeLevel(item.entry_level)],
+            ["Target", fmtTradeLevel(item.target_level)],
+          ].forEach(([labelText, valueText]) => {
+            const row = document.createElement("div");
+            row.className = "compare-row";
+            const label = document.createElement("span");
+            label.textContent = labelText;
+            const value = document.createElement("strong");
+            value.textContent = valueText;
+            row.appendChild(label);
+            row.appendChild(value);
+            rows.appendChild(row);
+          });
+
+          const copy = document.createElement("div");
+          copy.className = "history-copy";
+          copy.textContent = item.guidance || item.summary;
+
+          card.appendChild(head);
+          card.appendChild(rows);
+          card.appendChild(copy);
+          grid.appendChild(card);
+        };
+
+        renderCard(leftItem, "left");
+        renderCard(rightItem, "right");
+      }
+
+      function renderAlertFeed(items) {
+        const root = document.getElementById("alertFeed");
+        root.innerHTML = "";
+
+        (items || []).forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+
+          const status = document.createElement("div");
+          status.className = "history-status pending";
+          status.textContent = "Alert";
+
+          const main = document.createElement("div");
+          main.className = "history-main";
+
+          const title = document.createElement("div");
+          title.className = "history-title";
+          title.textContent = `${item.from_action} -> ${item.to_action}`;
+
+          const copy = document.createElement("div");
+          copy.className = "history-copy";
+          copy.textContent = `${fmtMoney(item.latest_close_price)} | ${item.message}`;
+
+          main.appendChild(title);
+          main.appendChild(copy);
+
+          const meta = document.createElement("div");
+          meta.className = "history-meta";
+          meta.innerHTML = `${new Date(item.created_at).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}<br>${item.source}<br>${item.setup_quality} setup`;
+
+          row.appendChild(status);
+          row.appendChild(main);
+          row.appendChild(meta);
+          root.appendChild(row);
+        });
+
+        if (!root.childElementCount) {
+          root.innerHTML = "<div class=\"history-copy\">No live alerts yet. The feed will update when the bias flips.</div>";
+        }
+      }
+
+      function saveCurrentSetup() {
+        if (!latestLiveSnapshot) {
+          setStatus(false, "No Read Yet");
+          return;
+        }
+
+        const nextItem = buildSavedSetup(latestLiveSnapshot);
+        const existing = loadSavedSetups().filter((item) => item.id !== nextItem.id);
+        existing.unshift(nextItem);
+        persistSavedSetups(existing);
+        if (!loadPinnedSetupId()) {
+          persistPinnedSetupId(nextItem.id);
+        }
+        renderSavedSetups(existing);
+        renderAlertPrefs();
+        setStatus(true, "Setup Saved");
+      }
+
+      function removeSavedSetup(setupId) {
+        const nextItems = loadSavedSetups().filter((item) => item.id !== setupId);
+        if (loadPinnedSetupId() === setupId) {
+          persistPinnedSetupId("");
+        }
+        persistSavedSetups(nextItems);
+        renderSavedSetups(nextItems);
+        renderAlertPrefs();
+        setStatus(true, "Setup Removed");
+      }
+
+      function pinSavedSetup(setupId) {
+        const item = loadSavedSetups().find((entry) => entry.id === setupId);
+        if (!item) {
+          setStatus(false, "Setup Missing");
+          return;
+        }
+        persistPinnedSetupId(setupId);
+        renderSavedSetups(loadSavedSetups());
+        renderAlertPrefs();
+        setStatus(true, "Watching Setup");
+      }
+
+      function unpinSavedSetup() {
+        persistPinnedSetupId("");
+        renderSavedSetups(loadSavedSetups());
+        renderAlertPrefs();
+        setStatus(true, "Watch Cleared");
+      }
+
+      function recheckSavedSetup(setupId) {
+        const item = loadSavedSetups().find((entry) => entry.id === setupId);
+        if (!item) {
+          setStatus(false, "Setup Missing");
+          return;
+        }
+
+        document.getElementById("sourceInput").value = item.source || "";
+        document.getElementById("lookback").value = item.lookback || 48;
+        document.getElementById("horizon").value = item.forecast_horizon || 6;
+        userMode = item.user_mode === "conservative" || item.user_mode === "aggressive" ? item.user_mode : "balanced";
+        persistUserMode(userMode);
+        renderUserMode();
+        setActiveView("forecast");
+        runForecast();
+        setStatus(true, "Setup Reloaded");
+      }
+
+      async function requestBrowserAlerts() {
+        if (!("Notification" in window)) {
+          setStatus(false, "No Notifications");
+          updateBrowserAlertState();
+          return;
+        }
+
+        const result = await Notification.requestPermission();
+        updateBrowserAlertState();
+        if (result === "granted") {
+          setStatus(true, "Alerts Enabled");
+        } else {
+          setStatus(false, "Alerts Blocked");
+        }
+      }
+
+      function maybeTriggerBiasFlipAlert({ summary, latest, prediction, backtest, lookback, forecast_horizon, source }) {
+        const prefs = loadAlertPrefs();
+        const contextKey = `${source || "default"}|${lookback}|${forecast_horizon}`;
+        const watchContext = pinnedSetupMatchesContext(source, lookback, forecast_horizon);
+        const state = loadLastBiasState();
+        const previous = state[contextKey];
+
+        state[contextKey] = {
+          bias: prediction.bias,
+          action: actionLabel(prediction),
+          run_id: prediction.run_id || "",
+          saved_at: new Date().toISOString(),
+        };
+        persistLastBiasState(state);
+
+        if (!prefs.bias_flip_enabled || !watchContext.matches || !previous || previous.bias === prediction.bias) {
+          return;
+        }
+
+        const alertItem = {
+          id: prediction.run_id || `alert-${Date.now()}`,
+          created_at: new Date().toISOString(),
+          source,
+          lookback,
+          forecast_horizon,
+          from_bias: previous.bias,
+          to_bias: prediction.bias,
+          from_action: previous.action || previous.bias || "WAIT",
+          to_action: actionLabel(prediction),
+          latest_close_price: summary.latest_close_price,
+          setup_quality: prediction.setup_quality,
+          risk_level: prediction.risk_level,
+          message: `${prediction.guidance || prediction.summary} ${prediction.what_to_watch || ""}`.trim(),
+          trust: backtest && backtest.shadow_comparison
+            ? recommendationLabel(backtest.shadow_comparison.recommendation)
+            : "Trust loading",
+        };
+
+        const nextFeed = [alertItem, ...loadAlertFeed().filter((item) => item.id !== alertItem.id)];
+        persistAlertFeed(nextFeed);
+        renderAlertFeed(nextFeed);
+
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Bitcoin Trend bias flip", {
+            body: `${alertItem.from_action} -> ${alertItem.to_action} on ${source || "current source"} at ${fmtMoney(alertItem.latest_close_price)}`,
+          });
+        }
+
+        setStatus(true, "Bias Flipped");
+      }
+
+      function renderBreakdown(containerId, rows, labelFormatter) {
+        const root = document.getElementById(containerId);
+        root.innerHTML = "";
+
+        (rows || []).forEach((row) => {
+          const line = document.createElement("div");
+          line.className = "split-row";
+          const left = document.createElement("span");
+          left.textContent = labelFormatter(row.key);
+          const right = document.createElement("span");
+          right.textContent = `${Number(row.hit_rate || 0).toFixed(0)}% on ${row.resolved_signals}`;
+          line.appendChild(left);
+          line.appendChild(right);
+          root.appendChild(line);
+        });
+
+        if (!root.childElementCount) {
+          const empty = document.createElement("div");
+          empty.className = "history-copy";
+          empty.textContent = "Not enough resolved reads yet.";
+          root.appendChild(empty);
+        }
+      }
+
+      function loadSavedSetups() {
+        try {
+          const raw = localStorage.getItem(SAVED_SETUPS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function persistSavedSetups(items) {
+        localStorage.setItem(SAVED_SETUPS_KEY, JSON.stringify((items || []).slice(0, 8)));
+      }
+
+      function loadAlertPrefs() {
+        try {
+          const raw = localStorage.getItem(ALERT_PREFS_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            bias_flip_enabled: Boolean(parsed.bias_flip_enabled),
+          };
+        } catch (err) {
+          return { bias_flip_enabled: false };
+        }
+      }
+
+      function persistAlertPrefs(prefs) {
+        localStorage.setItem(ALERT_PREFS_KEY, JSON.stringify({
+          bias_flip_enabled: Boolean((prefs || {}).bias_flip_enabled),
+        }));
+      }
+
+      function loadAlertFeed() {
+        try {
+          const raw = localStorage.getItem(ALERT_FEED_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function persistAlertFeed(items) {
+        localStorage.setItem(ALERT_FEED_KEY, JSON.stringify((items || []).slice(0, 10)));
+      }
+
+      function loadLastBiasState() {
+        try {
+          const raw = localStorage.getItem(LAST_BIAS_STATE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function persistLastBiasState(state) {
+        localStorage.setItem(LAST_BIAS_STATE_KEY, JSON.stringify(state || {}));
+      }
+
+      function buildSavedSetup(snapshot) {
+        const { summary, latest, prediction, backtest, lookback, forecast_horizon, source } = snapshot;
+        const nextDecision = displayDecision(prediction, backtest);
+        return {
+          id: prediction.run_id || `setup-${Date.now()}`,
+          saved_at: new Date().toISOString(),
+          source,
+          lookback,
+          forecast_horizon,
+          latest_close_price: summary.latest_close_price,
+          action: nextDecision.label,
+          direction: prediction.direction,
+          user_mode: userMode,
+          setup_quality: prediction.setup_quality,
+          risk_level: prediction.risk_level,
+          summary: nextDecision.summary,
+          guidance: nextDecision.guidance,
+          what_to_watch: prediction.what_to_watch,
+          entry_level: prediction.entry_level,
+          invalidation_level: prediction.invalidation_level,
+          target_level: prediction.target_level,
+          risk_reward_ratio: prediction.risk_reward_ratio,
+          model_version: prediction.model_version || "",
+          run_id: prediction.run_id || "",
+          trust_recommendation: backtest && backtest.shadow_comparison
+            ? recommendationLabel(backtest.shadow_comparison.recommendation)
+            : "Trust loading",
+          trust_summary: backtest && backtest.shadow_comparison
+            ? backtest.shadow_comparison.summary
+            : (backtest ? backtest.summary : "Trust summary was not ready when this setup was saved."),
+          price_time: latest.timestamp,
+        };
+      }
+
+      function updateBrowserAlertState() {
+        const root = document.getElementById("browserAlertState");
+        if (!("Notification" in window)) {
+          root.textContent = "This browser does not support notifications here.";
+          return;
+        }
+
+        if (Notification.permission === "granted") {
+          root.textContent = "Browser alerts are enabled for this page.";
+          return;
+        }
+
+        if (Notification.permission === "denied") {
+          root.textContent = "Browser alerts are blocked. Change the site permission if you want popups.";
+          return;
+        }
+
+        root.textContent = "Browser alert permission has not been requested yet.";
+      }
+
+      function renderAlertPrefs() {
+        const prefs = loadAlertPrefs();
+        const lookback = Number(document.getElementById("lookback").value || 48);
+        const forecast_horizon = Number(document.getElementById("horizon").value || 6);
+        const watchContext = pinnedSetupMatchesContext(dataSource, lookback, forecast_horizon);
+        document.getElementById("biasFlipAlerts").checked = Boolean(prefs.bias_flip_enabled);
+        if (!prefs.bias_flip_enabled) {
+          document.getElementById("alertState").textContent = "Bias flip alerts are off. Turn them on if you want the page to watch for live bias changes.";
+        } else if (!watchContext.pinned) {
+          document.getElementById("alertState").textContent = "Bias flip alerts are on for the current live lens. Pin a watch if you want alerts to follow one saved setup only.";
+        } else if (watchContext.matches) {
+          document.getElementById("alertState").textContent = `Bias flip alerts are on and following your watch: ${watchContext.pinned.source} | ${watchContext.pinned.lookback}/${watchContext.pinned.forecast_horizon}.`;
+        } else {
+          document.getElementById("alertState").textContent = `Bias flip alerts are pinned to your watch (${watchContext.pinned.source} | ${watchContext.pinned.lookback}/${watchContext.pinned.forecast_horizon}), but this page is on a different lens right now.`;
+        }
+        updateBrowserAlertState();
+      }
+
+      function renderPerformance(payload) {
+        renderBreakdown("biasBreakdown", payload.bias_breakdown, (key) => key.toUpperCase());
+        renderBreakdown("setupBreakdown", payload.setup_breakdown, (key) => `${key} setups`);
+      }
+
+      function renderSignalHistory(signals) {
+        const history = document.getElementById("signalHistory");
+        history.innerHTML = "";
+
+        (signals || []).slice(0, 5).forEach((signal) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+
+          const status = document.createElement("div");
+          status.className = `history-status ${signal.outcome_status}`;
+          status.textContent = outcomeLabel(signal.outcome_status);
+
+          const main = document.createElement("div");
+          main.className = "history-main";
+
+          const title = document.createElement("div");
+          title.className = "history-title";
+          title.textContent = `${biasLabel(signal.bias, signal.direction)} - ${signal.setup_quality} setup`;
+
+          const copy = document.createElement("div");
+          copy.className = "history-copy";
+          copy.textContent = signal.outcome_status === "pending"
+            ? (signal.entry_plan || signal.what_to_watch)
+            : `${signal.summary} Realized move: ${fmtPct(signal.realized_change_pct || 0)}.`;
+
+          main.appendChild(title);
+          main.appendChild(copy);
+
+          const meta = document.createElement("div");
+          meta.className = "history-meta";
+          const levelLine = signal.entry_level !== null && signal.entry_level !== undefined
+            ? `${fmtMoney(signal.entry_level)} -> ${fmtTradeLevel(signal.target_level, "-")} - ${fmtRiskReward(signal.risk_reward_ratio)}`
+            : "";
+          const traceLine = signal.run_id ? `<br>${signal.run_id}` : "";
+          meta.innerHTML = `${new Date(signal.generated_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}<br>${signal.risk_level.toUpperCase()} risk${levelLine ? `<br>${levelLine}` : ""}${traceLine}`;
+
+          row.appendChild(status);
+          row.appendChild(main);
+          row.appendChild(meta);
+          history.appendChild(row);
+        });
+
+        if (!history.childElementCount) {
+          const empty = document.createElement("div");
+          empty.className = "history-copy";
+          empty.textContent = "No signals saved yet. Run the read once and the scorecard will start keeping track.";
+          history.appendChild(empty);
+        }
+      }
+
+      function renderShadowComparison(comparison) {
+        const championRoot = document.getElementById("shadowChampion");
+        const challengerRoot = document.getElementById("shadowChallenger");
+        const summaryEl = document.getElementById("shadowSummary");
+        const decisionEl = document.getElementById("shadowDecision");
+        const gatesRoot = document.getElementById("shadowGates");
+        const championLabel = document.getElementById("shadowChampionLabel");
+        const challengerLabel = document.getElementById("shadowChallengerLabel");
+
+        championRoot.innerHTML = "";
+        challengerRoot.innerHTML = "";
+        gatesRoot.innerHTML = "";
+
+        if (!comparison) {
+          summaryEl.textContent = "Champion-vs-challenger comparison will appear with the next trust report.";
+          decisionEl.textContent = "Promotion decision will appear with the next trust report.";
+          championLabel.textContent = "Champion";
+          challengerLabel.textContent = "Challenger";
+          championRoot.innerHTML = "<div class=\"history-copy\">No champion read yet.</div>";
+          challengerRoot.innerHTML = "<div class=\"history-copy\">No challenger read yet.</div>";
+          return;
+        }
+
+          championLabel.textContent = `Champion: ${comparison.champion.engine_name}`;
+          challengerLabel.textContent = `Challenger: ${comparison.challenger.engine_name}`;
+          summaryEl.textContent = comparison.summary;
+          decisionEl.textContent = `${recommendationLabel(comparison.recommendation)} | Challenger window wins ${Number(comparison.challenger_window_win_rate || 0).toFixed(0)}%`;
+
+          const renderEngineLines = (root, engineSummary) => {
+            [
+              `Model ${engineSummary.model_version}`,
+              `Hit rate ${Number(engineSummary.hit_rate || 0).toFixed(0)}%`,
+            `Cumulative edge ${fmtSignedPct(engineSummary.cumulative_strategy_return_pct || 0)}`,
+            `Max drawdown ${fmtPct(engineSummary.max_drawdown_pct || 0)}`,
+          ].forEach((text) => {
+            const line = document.createElement("div");
+            line.className = "split-row";
+            const label = document.createElement("span");
+            label.textContent = text;
+            line.appendChild(label);
+              root.appendChild(line);
+            });
+          };
+
+          renderEngineLines(championRoot, comparison.champion);
+          renderEngineLines(challengerRoot, comparison.challenger);
+
+          (comparison.threshold_checks || []).forEach((gate) => {
+            const line = document.createElement("div");
+            line.className = "split-row";
+            const label = document.createElement("span");
+            label.textContent = `${gateStatusLabel(gate.status)} ${gate.label}`;
+            const value = document.createElement("strong");
+            value.textContent = `${Number(gate.actual_value || 0).toFixed(2)} / ${Number(gate.threshold_value || 0).toFixed(2)}`;
+            line.appendChild(label);
+            line.appendChild(value);
+            gatesRoot.appendChild(line);
+
+            const detail = document.createElement("div");
+            detail.className = "history-copy";
+            detail.textContent = gate.detail;
+            gatesRoot.appendChild(detail);
+          });
+        }
+
+      function renderRegimeBreakdown(regimeBreakdown) {
+        const trendRoot = document.getElementById("regimeTrend");
+        const sidewaysRoot = document.getElementById("regimeSideways");
+        const trendSummary = document.getElementById("regimeTrendSummary");
+        const sidewaysSummary = document.getElementById("regimeSidewaysSummary");
+
+        trendRoot.innerHTML = "";
+        sidewaysRoot.innerHTML = "";
+        trendSummary.textContent = "Trend regime comparison will appear with the next trust report.";
+        sidewaysSummary.textContent = "Sideways regime comparison will appear with the next trust report.";
+
+        const items = Array.isArray(regimeBreakdown) ? regimeBreakdown : [];
+        const byRegime = Object.fromEntries(items.map((item) => [item.regime, item]));
+
+        const renderRegime = (root, summaryEl, regimeKey) => {
+          const item = byRegime[regimeKey];
+          if (!item) {
+            root.innerHTML = "<div class=\"history-copy\">No regime-specific read yet.</div>";
+            return;
+          }
+
+          summaryEl.textContent = regimeSummaryText(item);
+          [
+            ["Sample", `${item.sample_size}`],
+            ["Window wins", `${Number(item.challenger_window_win_rate || 0).toFixed(0)}%`],
+            ["Hit-rate delta", fmtSignedPct(item.hit_rate_delta || 0)],
+            ["Edge delta", fmtSignedPct(item.cumulative_edge_delta || 0)],
+            ["Drawdown delta", fmtSignedPct(item.max_drawdown_delta || 0)],
+          ].forEach(([labelText, valueText]) => {
+            const row = document.createElement("div");
+            row.className = "split-row";
+            const label = document.createElement("span");
+            label.textContent = labelText;
+            const value = document.createElement("strong");
+            value.textContent = valueText;
+            row.appendChild(label);
+            row.appendChild(value);
+            root.appendChild(row);
+          });
+        };
+
+        renderRegime(trendRoot, trendSummary, "trend");
+        renderRegime(sidewaysRoot, sidewaysSummary, "sideways");
+      }
+
+      function renderBacktest(report) {
+        if (!report) {
+          document.getElementById("backtestBadge").textContent = "Warming Up";
+          document.getElementById("backtestSummary").textContent = "Trust is still warming up. Bitcoin Trend needs more candle history before it can score recent reads.";
+          document.getElementById("backtestTrace").textContent = "Trace metadata will appear once a walk-forward report is ready.";
+          document.getElementById("heroTrust").textContent = "Trust is warming up. There is not enough walk-forward history yet.";
+          document.getElementById("backtestSample").textContent = "-";
+          document.getElementById("backtestHitRate").textContent = "-";
+          document.getElementById("backtestLongHitRate").textContent = "-";
+          document.getElementById("backtestShortHitRate").textContent = "-";
+          document.getElementById("backtestAvgEdge").textContent = "-";
+          document.getElementById("backtestCumEdge").textContent = "-";
+          document.getElementById("backtestMaxDd").textContent = "-";
+          document.getElementById("backtestAvgRr").textContent = "-";
+          renderShadowComparison(null);
+          renderRegimeBreakdown(null);
+          document.getElementById("backtestRuns").innerHTML = "<div class=\"history-copy\">Not enough walk-forward history yet. Let the collector build more candles, then check trust again.</div>";
+          setBanner(
+            "trustBanner",
+            "Trust warming up",
+            "The action read can still load, but the trust layer needs more historical candles before this score means much.",
+            "warn"
+          );
+          return;
+        }
+
+        if (report.shadow_comparison && report.shadow_comparison.recommendation === "collect_more_data") {
+          setBanner(
+            "trustBanner",
+            "Trust is still warming up",
+            "The read is live, but recent evidence is still thin. Use smaller size or wait for a cleaner trust read.",
+            "warn"
+          );
+        } else {
+          hideBanner("trustBanner");
+        }
+
+        document.getElementById("backtestBadge").textContent = `${report.sample_size} runs`;
+        document.getElementById("backtestSummary").textContent = report.summary;
+        document.getElementById("heroTrust").textContent = (report.shadow_comparison && report.shadow_comparison.summary)
+          ? `${recommendationLabel(report.shadow_comparison.recommendation)} | ${report.shadow_comparison.summary}`
+          : report.summary;
+        document.getElementById("backtestTrace").textContent = report.model_version && report.source
+          ? `Engine ${report.engine_name || "active"} | ${report.model_version} | Source ${report.source}`
+          : "Trace metadata is not available for this walk-forward report yet.";
+        document.getElementById("backtestSample").textContent = `${report.sample_size}`;
+        document.getElementById("backtestHitRate").textContent = `${Number(report.hit_rate || 0).toFixed(0)}%`;
+        document.getElementById("backtestLongHitRate").textContent = `${Number(report.long_hit_rate || 0).toFixed(0)}%`;
+        document.getElementById("backtestShortHitRate").textContent = `${Number(report.short_hit_rate || 0).toFixed(0)}%`;
+        document.getElementById("backtestAvgEdge").textContent = fmtSignedPct(report.avg_strategy_return_pct || 0);
+        document.getElementById("backtestCumEdge").textContent = fmtSignedPct(report.cumulative_strategy_return_pct || 0);
+        document.getElementById("backtestMaxDd").textContent = fmtPct(report.max_drawdown_pct || 0);
+        document.getElementById("backtestAvgRr").textContent = fmtRiskReward(report.avg_risk_reward_ratio);
+        renderShadowComparison(report.shadow_comparison || null);
+        renderRegimeBreakdown((report.shadow_comparison || {}).regime_breakdown || []);
+
+        const history = document.getElementById("backtestRuns");
+        history.innerHTML = "";
+
+        (report.runs || []).slice(0, 8).forEach((run) => {
+          const row = document.createElement("div");
+          row.className = "history-row";
+
+          const status = document.createElement("div");
+          status.className = `history-status ${run.outcome_status}`;
+          status.textContent = outcomeLabel(run.outcome_status);
+
+          const main = document.createElement("div");
+          main.className = "history-main";
+
+          const title = document.createElement("div");
+          title.className = "history-title";
+          title.textContent = `${biasLabel(run.bias, run.direction)} - ${run.setup_quality} setup`;
+
+          const copy = document.createElement("div");
+          copy.className = "history-copy";
+          copy.textContent = `${run.market_regime} regime | ${fmtSignedPct(run.strategy_return_pct)} edge | realized ${fmtPct(run.realized_change_pct)} | ${fmtRiskReward(run.risk_reward_ratio)}`;
+
+          main.appendChild(title);
+          main.appendChild(copy);
+
+          const meta = document.createElement("div");
+          meta.className = "history-meta";
+          const traceLine = run.run_id ? `<br>${run.run_id}` : "";
+          meta.innerHTML = `${new Date(run.reference_timestamp).toLocaleDateString()}<br>${run.risk_level.toUpperCase()} risk${traceLine}`;
+
+          row.appendChild(status);
+          row.appendChild(main);
+          row.appendChild(meta);
+          history.appendChild(row);
+        });
+
+        if (!history.childElementCount) {
+          history.innerHTML = "<div class=\"history-copy\">No walk-forward runs available yet.</div>";
+        }
+      }
+
+      async function exportBacktest() {
+        try {
+          saveApiKey();
+          const lookback = Number(document.getElementById("lookback").value || 48);
+          const forecast_horizon = Number(document.getElementById("horizon").value || 6);
+          const path = buildPath("/backtest/export.csv", {
+            lookback,
+            forecast_horizon,
+            sample_size: BACKTEST_SAMPLE_SIZE,
+            source: dataSource,
+          });
+          const { blob, response } = await apiBlob(path, {
+            headers: { Accept: "text/csv" },
+          });
+          const contentDisposition = response.headers.get("content-disposition") || "";
+          const match = contentDisposition.match(/filename=\"?([^"]+)\"?/i);
+          const filename = match ? match[1] : "bitcoin-trend-backtest.csv";
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = objectUrl;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(objectUrl);
+          setStatus(true, "CSV Ready");
+        } catch (err) {
+          setStatus(false, "Export Failed");
+          console.error(err);
+        }
+      }
+
+      function setActiveView(view, updateHash = true) {
+        const trendPanel = document.getElementById("panelTrend");
+        const forecastPanel = document.getElementById("panelForecast");
+        const backtestPanel = document.getElementById("panelBacktest");
+        const buttons = document.querySelectorAll(".view-toggle");
+
+        buttons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.view === view);
+        });
+
+        trendPanel.classList.toggle("active", view === "trend");
+        forecastPanel.classList.toggle("active", view === "forecast");
+        backtestPanel.classList.toggle("active", view === "backtest");
+
+        if (!updateHash) {
+          return;
+        }
+
+        const nextUrl = new URL(window.location.href);
+        nextUrl.hash = view ? view : "";
+        window.history.replaceState({}, "", nextUrl);
+      }
+
+      function syncViewFromHash() {
+        const view = window.location.hash.replace("#", "");
+        if (view === "trend" || view === "forecast" || view === "backtest") {
+          setActiveView(view, false);
+          return;
+        }
+        setActiveView("forecast", false);
+      }
+
+      async function runForecast() {
+        try {
+          saveApiKey();
+          renderSavedSetups(loadSavedSetups());
+          renderAlertPrefs();
+          const lookback = Number(document.getElementById("lookback").value || 48);
+          const forecast_horizon = Number(document.getElementById("horizon").value || 6);
+          const scopedParams = { source: dataSource };
+
+          const [summary, latest, recent, prediction] = await Promise.all([
+            apiRequest(buildPath("/trend/summary", { lookback, ...scopedParams })),
+            apiRequest(buildPath("/prices/latest", scopedParams)),
+            apiRequest(buildPath("/prices/recent", { limit: Math.max(lookback, 72), ...scopedParams })),
+            apiRequest(buildPath("/predict", scopedParams), {
+              method: "POST",
+              body: JSON.stringify({ lookback, forecast_horizon }),
+            }),
+          ]);
+          const [signals, stats, multiReads, performance] = await Promise.all([
+            apiRequest(buildPath("/signals/recent", { limit: 5, ...scopedParams })),
+            apiRequest(buildPath("/signals/stats", { limit: 20, ...scopedParams })),
+            apiRequest(buildPath("/reads/multi", scopedParams)),
+            apiRequest(buildPath("/signals/performance", { limit: 60, ...scopedParams })),
+          ]);
+          const backtest = await apiRequest(
+            buildPath("/backtest/report", {
+              lookback,
+              forecast_horizon,
+              sample_size: BACKTEST_SAMPLE_SIZE,
+              ...scopedParams,
+            })
+          ).catch(() => null);
+
+          latestLiveSnapshot = {
+            summary,
+            latest,
+            prediction,
+            backtest,
+            multiReads: multiReads.reads || [],
+            lookback,
+            forecast_horizon,
+            source: dataSource,
+          };
+          renderSummary(summary, recent, latest);
+          renderPrediction(prediction);
+          renderSignalStats(stats);
+          renderMultiReads(multiReads);
+          renderPerformance(performance);
+          renderSignalHistory(signals);
+          renderBacktest(backtest);
+          maybeTriggerBiasFlipAlert(latestLiveSnapshot);
+          hideBanner("systemBanner");
+          setStatus(true, "Live");
+        } catch (err) {
+          setBanner(
+            "systemBanner",
+            "Live feed issue",
+            latestLiveSnapshot
+              ? "Bitcoin Trend cannot reach the API right now. The page is still showing the last successful read."
+              : "Bitcoin Trend cannot reach the API right now. Start the API and collector, then run the forecast again.",
+            "error"
+          );
+          renderDisconnectedState();
+          setStatus(false, "Feed Down");
+          console.error(err);
+        }
+      }
+
+      document.getElementById("apiKeyInput").value = apiKey;
+      document.getElementById("sourceInput").value = dataSource;
+      renderSavedSetups(loadSavedSetups());
+      renderAlertFeed(loadAlertFeed());
+      renderAlertPrefs();
+      renderUserMode();
+      renderOnboarding();
+      document.getElementById("biasFlipAlerts").addEventListener("change", (event) => {
+        const nextPrefs = { bias_flip_enabled: Boolean(event.target.checked) };
+        persistAlertPrefs(nextPrefs);
+        renderAlertPrefs();
+      });
+      document.getElementById("compareSetupLeft").addEventListener("change", (event) => {
+        const current = loadSavedCompare();
+        persistSavedCompare({ left_id: event.target.value, right_id: current.right_id });
+        renderSavedSetups(loadSavedSetups());
+      });
+      document.getElementById("compareSetupRight").addEventListener("change", (event) => {
+        const current = loadSavedCompare();
+        persistSavedCompare({ left_id: current.left_id, right_id: event.target.value });
+        renderSavedSetups(loadSavedSetups());
+      });
+      document.querySelectorAll(".mode-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          userMode = button.dataset.mode;
+          persistUserMode(userMode);
+          renderUserMode();
+          if (latestLiveSnapshot) {
+            renderPrediction(latestLiveSnapshot.prediction);
+            renderMultiReads({ reads: latestLiveSnapshot.multiReads || [] });
+          }
+        });
+      });
+      document.querySelectorAll(".view-toggle").forEach((button) => {
+        button.addEventListener("click", () => setActiveView(button.dataset.view));
+      });
+      window.addEventListener("hashchange", syncViewFromHash);
+      syncViewFromHash();
+      runForecast();
+      setInterval(runForecast, 7000);
+    </script>
+  </body>
+</html>

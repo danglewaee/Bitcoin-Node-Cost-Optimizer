@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bitcoin Trend | Candles</title>
+  <link rel="stylesheet" href="./market.css">
+  <link rel="stylesheet" href="./candles.css">
+  <script type="module" src="./candles.mjs"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <a class="brand" href="./">Bitcoin <span>Trend</span><span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="./">Market</a><span class="nav-active" aria-current="page">Candles</span></nav>
+  </header>
+  <section class="market-heading"><h1>BTC / USD</h1><span class="candle-source">Coinbase Exchange</span></section>
+  <section class="panel candle-panel" aria-label="Bitcoin candlestick chart">
+    <div class="candle-controls">
+      <label>Candle interval<select id="interval"><option value="60">1m</option><option value="300" selected>5m</option><option value="900">15m</option></select></label>
+      <label>View span<select id="span"><option value="3600">1h</option><option value="14400" selected>4h</option><option value="86400">24h</option></select></label>
+      <strong id="count" aria-live="polite">5m / 4h</strong>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <p id="candle-status" role="status">Loading closed candles...</p>
+    <div class="candle-scroll" tabindex="0" role="region" aria-label="Candlestick chart, scroll horizontally for detailed candles">
+      <svg id="candles-chart" height="400" role="group" aria-label="Bitcoin candles"></svg>
+    </div>
+    <section id="candle-details" class="candle-details" aria-label="Selected candle values" hidden>
+      <div class="detail-heading"><strong id="selected-time"></strong><button id="close-details" type="button" aria-label="Close candle values">Close</button></div>
+      <dl aria-live="polite">
+        <div><dt>Open (USD)</dt><dd id="selected-open"></dd></div>
+        <div><dt>High (USD)</dt><dd id="selected-high"></dd></div>
+        <div><dt>Low (USD)</dt><dd id="selected-low"></dd></div>
+        <div><dt>Close (USD)</dt><dd id="selected-close"></dd></div>
+        <div><dt>Volume (BTC)</dt><dd id="selected-volume"></dd></div>
+      </dl>
+    </section>
+    <div class="candle-footer"><span id="candle-time"></span><span>Closed candles only / UTC</span></div>
+  </section>
+  <p class="candle-explanation">Chart settings change the view, not the forecast.</p>
+</main>
+</body>
+</html>
